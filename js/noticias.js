@@ -31,10 +31,12 @@
   // A idade é conferida de novo aqui, porque a coleta pode ter parado.
   function simples(t) { return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase(); }
 
-  function escolher(itens, filtro, ordem, agora, busca) {
+  // filtro 'ativo': só manchetes que citam o ativo recebido.
+  function escolher(itens, filtro, ordem, agora, busca, ativo) {
     var r = itens.filter(function (i) {
       if (busca && simples(i.titulo + ' ' + i.fonte).indexOf(busca) < 0) return false;
-      return agora - Date.parse(i.publicado) <= VALIDADE && (filtro === 'todas' || i.categorias.indexOf(filtro) >= 0);
+      if (agora - Date.parse(i.publicado) > VALIDADE) return false;
+      return filtro === 'ativo' ? P.ativo.cita(i.titulo, ativo) : (filtro === 'todas' || i.categorias.indexOf(filtro) >= 0);
     });
     r.sort(function (a, b) {
       var tempo = Date.parse(b.publicado) - Date.parse(a.publicado);
@@ -122,10 +124,29 @@
       b.addEventListener('click', function () { filtro = f[0]; P.preferencias.gravar('noticias-filtro', filtro); marcar(); mostrar(); });
       return b;
     });
-    function marcar() { abas.forEach(function (b, n) { b.setAttribute('aria-pressed', String(FILTROS[n][0] === filtro)); }); }
+    function marcar() { abas.forEach(function (b, n) { b.setAttribute('aria-pressed', String(FILTROS[n][0] === filtro)); }); abaAtivo.setAttribute('aria-pressed', String(filtro === 'ativo')); }
+    // Aba do ativo em uso: acompanha o gráfico sem tirar a pessoa da lista que ela está lendo.
+    var abaAtivo = el('button', { atributos: { type: 'button' } });
+    abaAtivo.addEventListener('click', abrirAtivo);
+    function abrirAtivo() { filtro = 'ativo'; busca = ''; chip.hidden = true; marcar(); mostrar(); }
+    function contarAtivo() {
+      var a = P.ativo.atual(), n = dados ? escolher(dados.itens, 'ativo', ordem, demo ? dados.gerado : Date.now(), '', a).length : 0;
+      abaAtivo.textContent = a.codigo + ' (' + n + ')';
+      abaAtivo.title = 'Manchetes que citam ' + a.nome;
+    }
+    P.ativo.aoMudar(function () { contarAtivo(); if (filtro === 'ativo') mostrar(); });
+    function vazia() {
+      var a = P.ativo.atual();
+      if (busca) return 'Nenhuma manchete carregada com “' + busca + '”.';
+      if (filtro === 'todas') return 'Nenhuma notícia nas últimas 48 horas.';
+      if (filtro !== 'ativo') return 'Nenhuma notícia deste assunto nas últimas 48 horas.';
+      return P.ativo.termos(a).length ? 'Nenhuma manchete cita ' + a.nome + ' nas últimas 48 horas. O painel reúne só fontes públicas, que falam pouco de empresas.'
+        : 'O painel não sabe o nome de ' + a.codigo + '. Busque pelo nome, como em NOTICIAS PETROBRAS.';
+    }
     marcar();
+    contarAtivo();
     area.replaceChildren(el('div', { classe: 'not-barra' }, [
-      el('div', { classe: 'grupos', atributos: { role: 'group', 'aria-label': 'Assunto' } }, abas),
+      el('div', { classe: 'grupos', atributos: { role: 'group', 'aria-label': 'Assunto' } }, abas.concat(abaAtivo)),
       el('div', { classe: 'subgrupo' }, [seletor('Ordem', [['horario', 'Mais recentes'], ['relevancia', 'Relevância']], ordem, function (v) { ordem = v; P.preferencias.gravar('noticias-ordem', v); })])
     ]), novas, chip);
     area.hidden = false;
@@ -135,7 +156,8 @@
       espera = null;
       novas.hidden = true;
       var agora = demo ? dados.gerado : Date.now(), parada = !demo && agora - dados.gerado > COLETA_PARADA;
-      var itens = escolher(dados.itens, filtro, ordem, agora, busca);
+      var itens = escolher(dados.itens, filtro, ordem, agora, busca, P.ativo.atual());
+      contarAtivo();
       lista = el('ul', { classe: 'not-lista' }, itens.map(function (i, n) { return ordem === 'horario' ? compacta(i, n, agora) : linha(i, agora); }));
       bloco.definirEstado(parada ? 'desatualizado' : 'dados', {
         fonte: demo ? 'fictícia' : FONTE,
@@ -143,7 +165,7 @@
         notaHorario: 'Em amarelo, os destaques. ' + (demo ? 'Exemplo de ' : 'Coletado em ') + P.formatos.dataHora(dados.gerado) + ' (Brasília)',
         conteudo: el('div', { classe: 'noticias', atributos: { tabindex: '0', role: 'region', 'aria-label': 'Lista de notícias' } }, [
           demo ? el('p', { classe: 'faixa-demo', texto: AVISO_DEMO }) : null, demo ? null : avisoFontes(dados.fontes),
-          itens.length ? lista : el('p', { classe: 'not-vazia', texto: busca ? 'Nenhuma manchete carregada com “' + busca + '”.' : filtro === 'todas' ? 'Nenhuma notícia nas últimas 48 horas.' : 'Nenhuma notícia deste assunto nas últimas 48 horas.' })
+          itens.length ? lista : el('p', { classe: 'not-vazia', texto: vazia() })
         ])
       });
     }
@@ -185,13 +207,13 @@
       demo = true;
       dados = conferir(JSON.parse(exemplo.textContent));
       mostrar();
-      return { parar: function () {}, buscarTexto: buscarTexto };
+      return { parar: function () {}, buscarTexto: buscarTexto, abrirAtivo: abrirAtivo };
     }
     bloco.definirEstado('carregando', { fonte: FONTE });
     relogio = setInterval(voltou, RELER);
     document.addEventListener('visibilitychange', voltou);
     buscar();
-    return { buscarTexto: buscarTexto, parar: function () { clearInterval(relogio); relogio = null; document.removeEventListener('visibilitychange', voltou); } };
+    return { buscarTexto: buscarTexto, abrirAtivo: abrirAtivo, parar: function () { clearInterval(relogio); relogio = null; document.removeEventListener('visibilitychange', voltou); } };
   }
 
   function ligar(bloco) { return montar(bloco, bloco.barra); }

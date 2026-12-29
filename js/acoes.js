@@ -13,7 +13,7 @@
   }
   function abrirAtivo(a, qual) {
     ir('grafico', 'grafico');
-    if (C.grafico) C.grafico.abrir(a, qual || 'grafico');
+    P.ativo.definir(a, qual || 'grafico');
   }
   function favoritar(a) {
     var r = P.favoritos.alternar(a.codigo);
@@ -30,6 +30,8 @@
     GRAFICO: function () { ir('grafico', 'grafico'); },
     EMPRESA: function (r) { abrirAtivo(r.ativo, 'perfil'); },
     ANALISE: function (r) { abrirAtivo(r.ativo, 'analise'); },
+    ATIVO_FINANCAS: function (r) { abrirAtivo(r.ativo, 'financas'); },
+    ATIVO_NOTICIAS: function (r) { P.ativo.definir(r.ativo); ir('noticias', 'noticias'); if (C.noticias) C.noticias.abrirAtivo(); },
     FAV: function (r) {
       var x = favoritar(r.ativo);
       if (x !== 'cheio') document.getElementById('comando-recado').textContent = r.ativo.nome + (x === 'incluido' ? ' entrou nos favoritos.' : ' saiu dos favoritos.');

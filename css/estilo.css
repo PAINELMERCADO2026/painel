@@ -59,6 +59,24 @@ h1, h2, p { margin: 0; }
 }
 .teclas button:hover { background: var(--destaque); color: #04161a; }
 
+.teclas button span { color: var(--destaque); }
+.teclas button:hover span { color: inherit; }
+
+/* Ativo em uso */
+.ativo-atual { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; margin: 3px 4px 0; padding: 2px 8px; border: 1px solid var(--linha); background: var(--bloco); }
+.ativo-atual p { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.ativo-atual strong { margin-right: 8px; color: var(--destaque); font-size: 15px; }
+.ativo-funcoes { display: flex; flex-wrap: wrap; gap: 2px; }
+.ativo-funcoes button { min-height: 26px; padding: 2px 10px; border: 1px solid var(--linha); background: var(--topo); color: var(--texto); font: inherit; font-size: 12px; cursor: pointer; }
+.ativo-funcoes button b { margin-right: 6px; color: var(--destaque); }
+.ativo-funcoes button:hover, .ativo-funcoes button:hover b { background: var(--destaque); color: #04161a; }
+.ajuda-opcao { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+/* Em telas grandes, o ativo em uso continua visível ao rolar. */
+@media (min-width: 768px) and (min-height: 600px) {
+  .ativo-atual { position: sticky; top: 0; z-index: 4; }
+  .painel .bloco { scroll-margin-top: 40px; }
+}
+
 /* Abas, só no celular */
 .abas { display: none; }
 
@@ -308,7 +326,7 @@ tbody tr:last-child > * { border-bottom: 0; }
     background: none; color: var(--suave); font: 13px system-ui, sans-serif; cursor: pointer;
   }
   .abas button[aria-current] { color: var(--texto); border-bottom-color: var(--destaque); }
-  .grupos button, .subgrupo select { min-height: 44px; }
+  .grupos button, .subgrupo select, .ativo-funcoes button { min-height: 44px; }
   .subgrupo select { font-size: 16px; }
   .abas button:focus-visible { outline-offset: -2px; }
   .colunas { display: flex; flex-direction: column; gap: 0; }

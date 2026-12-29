@@ -78,6 +78,9 @@
   document.getElementById('botao-ajuda').addEventListener('click', P.barra.ajuda);
   document.getElementById('botao-tela').addEventListener('click', P.barra.telaCheia);
 
+  // Se a faixa do ativo falhar, ela fica escondida e o resto do painel segue.
+  try { P.ativo.montarFaixa(document.getElementById('ativo-atual')); } catch (erro) { console.error(erro); }
+
   // Teclas de função: cada botão executa o comando de mesmo nome.
   document.getElementById('teclas').addEventListener('click', function (e) {
     var b = e.target.closest('button[data-comando]');

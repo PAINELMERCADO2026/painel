@@ -29,7 +29,7 @@ Para ver os comandos, abra o painel e digite AJUDA.
 | `coleta/` | Scripts Python: `comum.py` (rede segura), `indicadores.py`, `noticias.py`, `calendario.py`, `relevancia.json` (regras das notícias) e `importancia.json` (importância das divulgações do IBGE) |
 | `.github/workflows/atualizar.yml` | Testa, coleta e publica. A meta é a cada 15 minutos, mas o GitHub pode atrasar |
 | `REVISAO.md` | Revisão de segurança, dados e uso |
-| `testes/` | Testes automáticos e gerador da prévia |
+| `testes/` | Testes automáticos, gerador da prévia e `versoes.py`, que na publicação põe a versão no endereço de cada arquivo, para o navegador não misturar páginas novas com scripts antigos |
 
 ## Testes
 

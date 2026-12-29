@@ -14,6 +14,12 @@
     ['CONVERSOR', '', 'Abre o conversor de moedas'], ['NOTICIAS', 'texto', 'Abre as notícias. Com uma palavra, filtra: NOTICIAS PETROBRAS'],
     ['AGENDA', '', 'Abre o calendário'], ['INDICADORES', '', 'Abre os indicadores'], ['TELA', '', 'Liga ou desliga a tela cheia'], ['AJUDA', '', 'Lista os comandos']
   ];
+  // [letra, nome, explicação, ação, só empresa]. Vale depois do ativo, como PETR4 N, ou sozinha para o ativo em uso.
+  var FUNCOES = [
+    ['G', 'Gráfico', 'Gráfico do ativo', 'ATIVO', false], ['N', 'Notícias', 'Notícias que citam o ativo', 'ATIVO_NOTICIAS', false],
+    ['A', 'Análise', 'Análise técnica automática', 'ANALISE', false], ['F', 'Finanças', 'Dados financeiros da empresa', 'ATIVO_FINANCAS', true],
+    ['E', 'Empresa', 'Perfil da empresa', 'EMPRESA', true]
+  ];
   var SINONIMOS = { NOTICIA: 'NOTICIAS', CALENDARIO: 'AGENDA', FAVORITO: 'FAV', ALERTA: 'ALERTAS', INDICADOR: 'INDICADORES', BAIXAS: 'ALTAS', HELP: 'AJUDA', MERCADOS: 'BRASIL' };
   var porNome = new Map(COMANDOS.map(function (c) { return [c[0], c]; }));
 
@@ -41,6 +47,11 @@
   }
   function codigos() { return P.ativos.lista.map(function (a) { return a.codigo; }).concat(P.ativos.apelidos); }
 
+  function funcao(letra) { return FUNCOES.filter(function (f) { return f[0] === letra; })[0] || null; }
+  function usarFuncao(f, a) {
+    return f[4] && !a.empresa ? { erro: a.nome + ' não é uma empresa.', sugestao: a.codigo + ' G' } : { acao: f[3], ativo: a };
+  }
+
   /* Devolve { acao, ativo, texto } ou { erro, sugestao }. Nunca lança erro. */
   function interpretar(entrada) {
     var t = P.ativos.normal(entrada || '');
@@ -55,7 +66,15 @@
       if (c[0] === 'EMPRESA' && !a.empresa) return { erro: a.nome + ' não é uma empresa.', sugestao: a.codigo };
       return { acao: c[0], ativo: a };
     }
-    var ativo = P.ativos.achar(t);
+    // Uma letra sozinha age sobre o ativo em uso. A Generali, de código G, abre por MIL:G ou pelo nome.
+    if (funcao(t)) return usarFuncao(funcao(t), P.ativo.atual());
+    var ativo = P.ativos.achar(t), final = / ([A-Z])$/.exec(t), f = final && funcao(final[1]);
+    if (!ativo && f) {
+      var alvo = P.ativos.achar(t.slice(0, -2));
+      if (alvo) return usarFuncao(f, alvo);
+      var perto = P.ativos.achar(parecido(t.slice(0, -2), codigos()));
+      return { erro: 'Ativo não encontrado: ' + t.slice(0, -2) + '.', sugestao: perto.codigo + ' ' + (f[4] && !perto.empresa ? 'G' : f[0]) };
+    }
     if (ativo) return { acao: 'ATIVO', ativo: ativo };
     if (c) return { erro: c[0] + ' não aceita complemento.', sugestao: c[0] };
     return { erro: 'Comando não encontrado.', sugestao: parecido(t, COMANDOS.map(function (x) { return x[0]; }).concat(codigos())) };
@@ -69,16 +88,26 @@
       var comeca = [], contem = [];
       P.ativos.lista.forEach(function (a) {
         if (soEmpresa && !a.empresa) return;
-        var r = { texto: prefixo + a.codigo, explicacao: a.nome };
+        var r = { texto: prefixo + (!prefixo && funcao(a.codigo) ? a.tv : a.codigo), explicacao: a.nome };
         if (a.codigo.indexOf(busca) === 0) comeca.push(r);
         else if (busca.length > 1 && P.ativos.normal(a.nome).indexOf(busca) >= 0) contem.push(r);
       });
       return comeca.concat(contem);
     }
     if (c && c[1] === 'ativo') return ativos(partes[2], c[0] + ' ', c[0] === 'EMPRESA').slice(0, 8);
+    // Ativo já escrito, com ou sem a letra: oferece as funções dele.
+    var m = /^(.+?)(?: ([A-Z]?))?$/.exec(t), dono = t && !funcao(t) && (P.ativos.achar(t) || (m[2] && P.ativos.achar(m[1])));
+    if (dono) {
+      var letra = P.ativos.achar(t) ? '' : m[2];
+      var prontas = FUNCOES.filter(function (f) { return (!letra || f[0] === letra) && (!f[4] || dono.empresa); })
+        .map(function (f) { return { texto: dono.codigo + ' ' + f[0], explicacao: f[1] + ': ' + dono.nome }; });
+      if (letra || / $/.test(String(entrada))) return prontas;
+      return prontas.concat(ativos(t, '').filter(function (x) { return x.texto !== dono.codigo; })).slice(0, 8);
+    }
+    var soltas = funcao(t) ? [{ texto: t, explicacao: funcao(t)[1] + ' de ' + P.ativo.atual().codigo }] : [];
     var r = COMANDOS.filter(function (x) { return x[0].indexOf(t) === 0; }).map(function (x) { return { texto: x[0], explicacao: x[2] }; });
-    return (t ? r.concat(ativos(t, '')) : r).slice(0, 8);
+    return (t ? soltas.concat(r, ativos(t, '')) : r).slice(0, 8);
   }
 
-  P.comandos = { COMANDOS: COMANDOS, interpretar: interpretar, sugerir: sugerir };
+  P.comandos = { COMANDOS: COMANDOS, FUNCOES: FUNCOES, interpretar: interpretar, sugerir: sugerir };
 })(typeof window !== 'undefined' ? window : globalThis);

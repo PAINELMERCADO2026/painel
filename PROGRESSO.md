@@ -12,9 +12,14 @@
 - **Etapa 8, segurança e testes:** 29/12/2026
 - **Etapa 9, publicação:** arquivos e guias prontos em 29/12/2026. Falta a pessoa publicar e responder à conferência
 
+## Aproximação do terminal
+
+- **Entrega 1, ativo no comando de tudo:** 29/12/2026. Letras `G`, `N`, `A`, `F` e `E` depois do ativo ou sozinhas; faixa com o ativo em uso; aba de notícias do ativo; histórico de 20 comandos; números de 0 a 9 abrem blocos, com opção de desligar; versão no endereço dos arquivos.
+- Decisões: a letra `G` sozinha é o gráfico, e a Generali abre por `MIL:G`. As notícias não mudam sozinhas para o ativo: só a aba dele muda, para não tirar a pessoa do que está lendo. Clicar em uma linha das tabelas do TradingView não troca o ativo, porque o quadro não avisa o painel.
+
 ## Próxima
 
-- Publicar com o `PUBLICAR.md` e responder aos seis itens da conferência. O projeto só será concluído depois disso
+- Entrega 2, tela montável. O site está no ar desde 29/12/2026; faltam as respostas da pessoa sobre o celular e a execução agendada
 
 ## Critérios da etapa 1
 

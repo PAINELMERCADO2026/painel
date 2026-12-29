@@ -6,7 +6,7 @@
 
   function montar(bloco) {
     var el = P.seguro.elemento, tv = null, aba = 'grafico', botoes = {};
-    var ativo = P.ativos.achar(P.preferencias.ler('grafico-ativo', 'IBOV', function (v) { return typeof v === 'string' && !!P.ativos.achar(v); }));
+    var ativo = P.ativo.atual();
     var nome = el('p', { classe: 'graf-nome' }), nota = el('p', { classe: 'bloco-nota' });
     var estrela = el('button', { classe: 'graf-estrela', atributos: { type: 'button' } });
     estrela.addEventListener('click', function () { P.acoes.favoritar(ativo); });
@@ -26,7 +26,6 @@
     function abrir(novo, qual) {
       ativo = novo;
       aba = (qual === 'perfil' || qual === 'financas') && !ativo.empresa ? 'grafico' : qual;
-      P.preferencias.gravar('grafico-ativo', ativo.codigo);
       nome.textContent = ativo.codigo + ', ' + ativo.nome;
       marcar();
       ABAS.forEach(function (a) {
@@ -40,8 +39,8 @@
       tv = P.tradingview[aba](bloco, ativo);
     }
     P.favoritos.aoMudar(marcar);
+    P.ativo.aoMudar(function (novo, qual) { abrir(novo, qual || aba); });
     abrir(ativo, aba);
-    return { abrir: abrir };
   }
 
   P.grafico = { montar: montar };

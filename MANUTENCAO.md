@@ -59,6 +59,19 @@ Arquivo: `js/simbolos.js`.
 
 Os testes conferem só a escrita, não se o símbolo existe. Depois de publicar, abra o grupo no painel e veja se o preço aparece.
 
+## Notícias de uma empresa
+
+`PETR4 N` mostra as manchetes que citam o nome da empresa. As exceções ficam em `js/ativo-atual.js`:
+
+- `TERMOS`: outras palavras para o mesmo ativo, como Axia e Eletrobras.
+- `ENGANOS`: frases que usam o nome com outro sentido, como "Vale do Aço".
+
+Se aparecer uma manchete errada, peça ao Claude: `CORRIGIR: a notícia X não é da empresa Y`.
+
+## Versões novas dos quadros do TradingView
+
+Em 2026, o TradingView lançou versões novas de quase todos os quadros. Em 29/12/2026, ele informava que as antigas, usadas aqui, continuam funcionando, sem data de fim. Confira uma vez por ano em `https://www.tradingview.com/widget-docs/whats-new/`. A troca exige rever a política de segurança do site.
+
 ## Mudar as notícias
 
 **Palavras e pontos:** edite `coleta/relevancia.json`. Escreva tudo em minúsculas, sem acento.

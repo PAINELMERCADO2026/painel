@@ -40,6 +40,7 @@ jobs:
           cp index.html privacidade.html favicon.svg _site/
           cp -r css js dados _site/
           rm -f _site/js/teste-*.js
+          python3 testes/versoes.py _site
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: _site

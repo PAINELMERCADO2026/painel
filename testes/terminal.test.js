@@ -4,7 +4,7 @@ const path = require('node:path');
 const mem = new Map();
 Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: (k) => (mem.has(k) ? mem.get(k) : null), setItem: (k, v) => mem.set(k, String(v)), removeItem: (k) => mem.delete(k), key: (i) => [...mem.keys()][i], get length() { return mem.size; } } });
 globalThis.matchMedia = () => ({ matches: false });
-for (const m of ['formatos', 'seguro', 'preferencias', 'simbolos', 'ativos', 'comandos', 'favoritos', 'alertas', 'indicadores', 'conversor', 'acoes']) require(path.join(__dirname, '..', 'js', m + '.js'));
+for (const m of ['formatos', 'seguro', 'preferencias', 'simbolos', 'ativos', 'ativo-atual', 'comandos', 'favoritos', 'alertas', 'indicadores', 'conversor', 'acoes']) require(path.join(__dirname, '..', 'js', m + '.js'));
 const P = globalThis.Painel, C = P.comandos;
 
 test('todo comando da lista é entendido e tem ação', () => {
@@ -107,4 +107,64 @@ test('índices completos: CAC 40, DAX 40, Dow 30 e Euro Stoxx 50 sem repetição
     assert.equal(new Set(c).size, c.length, x.nome);
   }
   for (const y of g(S.europa, 'stoxx').secoes) for (const i of y.itens) assert.ok(P.ativos.lista.some((a) => a.tv === i.simbolo), i.simbolo);
+});
+
+test('ativo e função na mesma linha', () => {
+  for (const [t, acao, c] of [['PETR4 G', 'ATIVO', 'PETR4'], ['petr4 n', 'ATIVO_NOTICIAS', 'PETR4'], ['PETR4 F', 'ATIVO_FINANCAS', 'PETR4'], ['AAPL A', 'ANALISE', 'AAPL'], ['Lojas Renner E', 'EMPRESA', 'LREN3'],
+    ['NYSE:F N', 'ATIVO_NOTICIAS', 'NYSE:F'], ['G N', 'ATIVO_NOTICIAS', 'G'], ['MIL:G', 'ATIVO', 'G'], ['Generali', 'ATIVO', 'G'], ['dólar n', 'ATIVO_NOTICIAS', 'USDBRL']]) {
+    const r = C.interpretar(t);
+    assert.equal(r.acao, acao, t);
+    assert.equal(r.ativo.codigo, c, t);
+    assert.equal(typeof P.acoes.ACOES[r.acao], 'function', t);
+  }
+  assert.equal(C.interpretar('IBOV F').sugestao, 'IBOV G');
+  assert.equal(C.interpretar('PETR5 N').sugestao, 'PETR4 N');
+  assert.equal(C.interpretar('NOTICIAS N').texto, 'N');
+  assert.ok(C.interpretar('PETR4 Z').erro && C.interpretar('BRASIL N').erro);
+});
+test('letra sozinha usa o ativo em uso', () => {
+  P.ativo.definir(P.ativos.achar('VALE3'));
+  assert.equal(C.interpretar('N').ativo.codigo, 'VALE3');
+  P.ativo.definir(P.ativos.achar('IBOV'));
+  assert.ok(C.interpretar('F').erro);
+  assert.equal(C.interpretar('G').ativo.codigo, 'IBOV');
+});
+test('todo ativo funciona com todas as funções que valem para ele, e toda sugestão funciona', () => {
+  for (const a of P.ativos.lista) for (const f of C.FUNCOES) {
+    const r = C.interpretar(a.codigo + ' ' + f[0]);
+    if (f[4] && !a.empresa) assert.ok(r.erro, a.codigo); else assert.equal(r.ativo, a, a.codigo + ' ' + f[0]);
+  }
+  assert.deepEqual(C.sugerir('PETR4 ').map((x) => x.texto), ['PETR4 G', 'PETR4 N', 'PETR4 A', 'PETR4 F', 'PETR4 E']);
+  assert.deepEqual(C.sugerir('petr4 n').map((x) => x.texto), ['PETR4 N']);
+  assert.ok(!C.sugerir('IBOV ').some((x) => / [FE]$/.test(x.texto)));
+  for (const t of ['G', 'N', 'V', 'PETR4', 'A', 'M', 'BRASIL', 'MER', 'NYSE:F', 'GEN']) for (const x of C.sugerir(t)) {
+    const r = C.interpretar(x.texto);
+    assert.ok(r.acao || C.COMANDOS.some((c) => c[0] === x.texto && c[1] === 'ativo'), t + ' > ' + x.texto);
+    if (/Generali$/.test(x.explicacao)) assert.equal(r.ativo.codigo, 'G');
+  }
+});
+test('manchetes do ativo: palavra inteira, sem confundir nomes comuns', () => {
+  const cita = (t, c) => P.ativo.cita(t, P.ativos.achar(c));
+  for (const [t, c] of [['Petrobras anuncia plano', 'PETR4'], ['Lucro da PETROBRAS e da Vale', 'VALE3'], ['Vale anuncia dividendos', 'VALE3'], ['Itaú lucra mais', 'ITUB4'], ['Eletrobras muda de nome', 'AXIA3'],
+    ['Dólar fecha em queda', 'USDBRL'], ['Copom mantém a Selic', 'DI11!'], ['Preço do ouro bate recorde', 'GOLD'], ['Google e Meta são multadas', 'META'], ['Google é multada', 'GOOGL'], ['Bitcoin sobe', 'BTCBRL'], ['S&P 500 cai', 'SPXUSD']]) assert.ok(cita(t, c), t);
+  for (const [t, c] of [['Bolsa vale mais', 'VALE3'], ['Vale do Aço tem chuva forte', 'VALE3'], ['Chuva no Vale assusta', 'VALE3'], ['Vale a pena investir?', 'VALE3'], ['Vale-refeição muda', 'VALE3'], ['Meta de inflação é mantida', 'META'],
+    ['Meta fiscal será revista', 'META'], ['Projeto visa ampliar crédito', 'V'], ['Brasil ganha medalha de ouro', 'GOLD'], ['Guiné Equatorial assina acordo', 'EQTL3'], ['Amazônia tem recorde', 'AMZN'], ['Petrobrasileiros', 'PETR4'],
+    ['Europa cresce', 'EURBRL'], ['Governo anuncia plano', 'PETR4'], ['Tesouro tem perda', 'GOLD']]) assert.ok(!cita(t, c), t);
+  assert.equal(P.ativo.cita('Ford anuncia', P.ativos.achar('NYSE:F')), false);
+  for (const a of P.ativos.lista) {
+    const x = P.ativo.termos(a);
+    assert.ok(x.length && x.every((n) => n.length > 1 && !/[()]/.test(n)), a.codigo + ': ' + x);
+  }
+});
+test('trocar o ativo avisa os blocos uma vez, mesmo que um deles falhe', () => {
+  const vistos = [], erro = console.error;
+  console.error = () => {};
+  P.ativo.aoMudar(() => { throw new Error('defeito'); });
+  P.ativo.aoMudar((a, aba) => vistos.push(a.codigo + ':' + (aba || '')));
+  P.ativo.definir(P.ativos.achar('PETR4'));
+  P.ativo.definir(P.ativos.achar('PETR4'));
+  P.ativo.definir(P.ativos.achar('PETR4'), 'financas');
+  console.error = erro;
+  assert.deepEqual(vistos, ['PETR4:', 'PETR4:financas']);
+  assert.equal(P.preferencias.ler('grafico-ativo'), 'PETR4');
 });

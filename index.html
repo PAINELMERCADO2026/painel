@@ -25,19 +25,20 @@
   <div class="relogios" id="relogios" role="group" aria-label="Horários e pregões"></div>
 </header>
 <nav class="teclas" id="teclas" aria-label="Atalhos">
-  <button type="button" data-comando="BRASIL">Brasil</button>
-  <button type="button" data-comando="EUA">EUA</button>
-  <button type="button" data-comando="EUROPA">Europa</button>
-  <button type="button" data-comando="MUNDO">Ásia e juros</button>
-  <button type="button" data-comando="MOEDAS">Moedas</button>
-  <button type="button" data-comando="CRIPTO">Cripto</button>
-  <button type="button" data-comando="GRAFICO">Gráfico</button>
-  <button type="button" data-comando="INDICADORES">Indicadores</button>
-  <button type="button" data-comando="NOTICIAS">Notícias</button>
-  <button type="button" data-comando="AGENDA">Calendário</button>
+  <button type="button" data-comando="BRASIL" data-tecla="1"><span aria-hidden="true">1</span> Brasil</button>
+  <button type="button" data-comando="EUA" data-tecla="2"><span aria-hidden="true">2</span> EUA</button>
+  <button type="button" data-comando="EUROPA" data-tecla="3"><span aria-hidden="true">3</span> Europa</button>
+  <button type="button" data-comando="MUNDO" data-tecla="4"><span aria-hidden="true">4</span> Ásia e juros</button>
+  <button type="button" data-comando="MOEDAS" data-tecla="5"><span aria-hidden="true">5</span> Moedas</button>
+  <button type="button" data-comando="CRIPTO" data-tecla="6"><span aria-hidden="true">6</span> Cripto</button>
+  <button type="button" data-comando="GRAFICO" data-tecla="7"><span aria-hidden="true">7</span> Gráfico</button>
+  <button type="button" data-comando="INDICADORES" data-tecla="8"><span aria-hidden="true">8</span> Indicadores</button>
+  <button type="button" data-comando="NOTICIAS" data-tecla="9"><span aria-hidden="true">9</span> Notícias</button>
+  <button type="button" data-comando="AGENDA" data-tecla="0"><span aria-hidden="true">0</span> Calendário</button>
   <button type="button" data-comando="MAPA">Mapa</button>
   <button type="button" data-comando="FAVORITOS">Favoritos</button>
 </nav>
+<div class="ativo-atual" id="ativo-atual" role="region" aria-label="Ativo em uso" hidden></div>
 <nav class="abas" id="abas" aria-label="Seções do painel">
   <button type="button" data-aba="mercados">Mercados</button>
   <button type="button" data-aba="grafico">Gráfico</button>
@@ -90,6 +91,7 @@
 <script src="js/relogios.js"></script>
 <script src="js/simbolos.js"></script>
 <script src="js/ativos.js"></script>
+<script src="js/ativo-atual.js"></script>
 <script src="js/comandos.js"></script>
 <script src="js/tradingview.js"></script>
 <script src="js/conexao.js"></script>
