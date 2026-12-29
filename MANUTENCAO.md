@@ -78,6 +78,10 @@ Se aparecer uma manchete errada, peça ao Claude: `CORRIGIR: a notícia X não �
 
 Em 2026, o TradingView lançou versões novas de quase todos os quadros. Em 29/12/2026, ele informava que as antigas, usadas aqui, continuam funcionando, sem data de fim. Confira uma vez por ano em `https://www.tradingview.com/widget-docs/whats-new/`. A troca exige rever a política de segurança do site.
 
+## Se a comparação perder uma linha
+
+O painel inclui os ativos no gráfico de duas formas, para as cores não se repetirem. Uma delas não está na documentação do TradingView. Se `PETR4 VALE3` mostrar só a Petrobras, peça ao Claude: `CORRIGIR: o comparador perdeu uma linha`.
+
 ## Mudar as notícias
 
 **Palavras e pontos:** edite `coleta/relevancia.json`. Escreva tudo em minúsculas, sem acento.

@@ -34,6 +34,12 @@
     ANALISE: function (r) { abrirAtivo(r.ativo, 'analise'); },
     ATIVO_FINANCAS: function (r) { abrirAtivo(r.ativo, 'financas'); },
     ATIVO_NOTICIAS: function (r) { P.ativo.definir(r.ativo); ir('noticias', 'noticias'); if (C.noticias) C.noticias.abrirAtivo(); },
+    // Com ativos: o primeiro vira o ativo em uso. Sem ativos: abre a comparação que já estava montada.
+    COMPARAR: function (r) {
+      if (!r.ativos) { abrirAtivo(r.ativo || P.ativo.atual(), 'comparar'); return; }
+      P.comparador.definir(r.ativos.slice(1).map(function (a) { return a.codigo; }));
+      abrirAtivo(r.ativos[0], 'comparar');
+    },
     FAV: function (r) {
       var x = favoritar(r.ativo);
       if (x !== 'cheio') document.getElementById('comando-recado').textContent = r.ativo.nome + (x === 'incluido' ? ' entrou nos favoritos.' : ' saiu dos favoritos.');

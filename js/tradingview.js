@@ -172,12 +172,27 @@
     });
   }
 
+  // A barra de desenho fica fora do celular, onde ocuparia o espaço do gráfico.
+  function configGrafico(ativo, estilo) {
+    return { autosize: true, symbol: ativo.tv, interval: 'D', timezone: P.formatos.FUSO, theme: 'dark', style: estilo, locale: 'br',
+      hide_side_toolbar: raiz.matchMedia('(max-width: 767px)').matches, withdateranges: true,
+      allow_symbol_change: false, calendar: false, support_host: 'https://www.tradingview.com' };
+  }
   function grafico(bloco, ativo) {
-    return montar(bloco, {
-      componente: 'advanced-chart', atraso: ativo.atraso, altura: 460, descricao: 'Gráfico: ' + ativo.nome,
-      config: { autosize: true, symbol: ativo.tv, interval: 'D', timezone: P.formatos.FUSO, theme: 'dark', style: '1', locale: 'br',
-        allow_symbol_change: false, calendar: false, support_host: 'https://www.tradingview.com' }
-    });
+    return montar(bloco, { componente: 'advanced-chart', atraso: ativo.atraso, altura: 520, descricao: 'Gráfico: ' + ativo.nome, config: configGrafico(ativo, '1') });
+  }
+
+  /* Vários ativos em porcentagem. O TradingView não deixa escolher as cores: uma forma de incluir sai em laranja,
+     a outra em azul (testado em 29/12/2026). Alternar as duas dá três cores com até três ativos. */
+  function comparar(bloco, ativos) {
+    var c = configGrafico(ativos[0], '2'), outros = ativos.slice(1);
+    var iguais = ativos.every(function (a) { return a.atraso === ativos[0].atraso; });
+    c.range = '12M';
+    c.hide_volume = true;
+    c.studies = outros.filter(function (a, n) { return n % 2 === 0; }).map(function (a) { return { id: 'Compare@tv-basicstudies', inputs: { symbol: a.tv, source: 'close' } }; });
+    c.compareSymbols = outros.filter(function (a, n) { return n % 2 === 1; }).map(function (a) { return { symbol: a.tv, position: 'SameScale' }; });
+    return montar(bloco, { componente: 'advanced-chart', atraso: iguais ? ativos[0].atraso : undefined, altura: 520,
+      descricao: 'Comparação em porcentagem: ' + ativos.map(function (a) { return a.nome; }).join(', '), config: c });
   }
 
   // Perfil, finanças e análise usam a mesma configuração básica.
@@ -212,5 +227,5 @@
     raiz.addEventListener('online', function () { montados.slice().forEach(function (m) { m.recarregar(); }); });
   }
 
-  P.tradingview = { tabela: tabela, todas: todas, lista: lista, faixa: faixa, mapa: mapa, noticias: noticias, eventos: eventos, altas: altas, grafico: grafico, perfil: perfil, financas: financas, analise: analise };
+  P.tradingview = { tabela: tabela, todas: todas, lista: lista, faixa: faixa, mapa: mapa, noticias: noticias, eventos: eventos, altas: altas, grafico: grafico, comparar: comparar, perfil: perfil, financas: financas, analise: analise };
 })(typeof window !== 'undefined' ? window : globalThis);

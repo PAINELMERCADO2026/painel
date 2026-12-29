@@ -4,7 +4,7 @@ const path = require('node:path');
 const mem = new Map();
 Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: (k) => (mem.has(k) ? mem.get(k) : null), setItem: (k, v) => mem.set(k, String(v)), removeItem: (k) => mem.delete(k), key: (i) => [...mem.keys()][i], get length() { return mem.size; } } });
 globalThis.matchMedia = () => ({ matches: false });
-for (const m of ['formatos', 'seguro', 'preferencias', 'simbolos', 'ativos', 'ativo-atual', 'comandos', 'favoritos', 'alertas', 'indicadores', 'conversor', 'acoes', 'telas']) require(path.join(__dirname, '..', 'js', m + '.js'));
+for (const m of ['formatos', 'seguro', 'preferencias', 'simbolos', 'ativos', 'ativo-atual', 'comparador', 'comandos', 'favoritos', 'alertas', 'indicadores', 'conversor', 'acoes', 'telas']) require(path.join(__dirname, '..', 'js', m + '.js'));
 const P = globalThis.Painel, C = P.comandos;
 
 test('todo comando da lista é entendido e tem ação', () => {
@@ -134,7 +134,7 @@ test('todo ativo funciona com todas as funções que valem para ele, e toda suge
     const r = C.interpretar(a.codigo + ' ' + f[0]);
     if (f[4] && !a.empresa) assert.ok(r.erro, a.codigo); else assert.equal(r.ativo, a, a.codigo + ' ' + f[0]);
   }
-  assert.deepEqual(C.sugerir('PETR4 ').map((x) => x.texto), ['PETR4 G', 'PETR4 N', 'PETR4 A', 'PETR4 F', 'PETR4 E']);
+  assert.deepEqual(C.sugerir('PETR4 ').map((x) => x.texto), ['PETR4 G', 'PETR4 N', 'PETR4 A', 'PETR4 C', 'PETR4 F', 'PETR4 E']);
   assert.deepEqual(C.sugerir('petr4 n').map((x) => x.texto), ['PETR4 N']);
   assert.ok(!C.sugerir('IBOV ').some((x) => / [FE]$/.test(x.texto)));
   for (const t of ['G', 'N', 'V', 'PETR4', 'A', 'M', 'BRASIL', 'MER', 'NYSE:F', 'GEN']) for (const x of C.sugerir(t)) {
@@ -194,4 +194,37 @@ test('comando TELA abre por nome e sugere as telas', () => {
   assert.deepEqual(C.sugerir('TELA ').map((x) => x.texto), ['TELA PADRAO', 'TELA ABERTURA', 'TELA BRASIL', 'TELA EUROPA']);
   assert.deepEqual(C.sugerir('tela e').map((x) => x.texto), ['TELA EUROPA']);
   assert.equal(C.interpretar('ampliar mapa').texto, 'MAPA');
+});
+
+test('dois a cinco ativos na mesma linha viram comparação', () => {
+  const cod = (t) => (C.interpretar(t).ativos || []).map((a) => a.codigo);
+  for (const [t, l] of [['PETR4 VALE3', ['PETR4', 'VALE3']], ['petr4, vale3, ibov', ['PETR4', 'VALE3', 'IBOV']], ['PETR4 x AAPL', ['PETR4', 'AAPL']], ['Lojas Renner Magazine Luiza', ['LREN3', 'MGLU3']],
+    ['Banco do Brasil ITUB4', ['BBAS3', 'ITUB4']], ['PETR4 V', ['PETR4', 'V']], ['NYSE:F AAPL', ['NYSE:F', 'AAPL']], ['dolar bitcoin ouro', ['USDBRL', 'BTCUSDT', 'GOLD']], ['PETR4 VALE3 PETR4', ['PETR4', 'VALE3']],
+    ['comparar PETR4 VALE3', ['PETR4', 'VALE3']], ['PETR4 VALE3 ITUB4 AAPL MC', ['PETR4', 'VALE3', 'ITUB4', 'AAPL', 'MC']]]) { assert.equal(C.interpretar(t).acao, 'COMPARAR', t); assert.deepEqual(cod(t), l, t); }
+  assert.equal(C.interpretar('PETR4 PETR4').acao, 'ATIVO');
+  assert.equal(C.interpretar('Banco do Brasil').acao, 'ATIVO');
+  assert.equal(C.interpretar('PETR4 C').acao, 'COMPARAR');
+  P.ativo.definir(P.ativos.achar('VALE3'));
+  assert.deepEqual(cod('COMPARAR IBOV'), ['VALE3', 'IBOV']);
+  assert.equal(C.interpretar('COMPARAR').acao, 'COMPARAR');
+  for (const [t, s] of [['PETR4 VALE9', 'PETR4 VALE3'], ['PETR5 VALE3', 'VALE3 PETR4'], ['PETR4 VALE3 ITUB4 AAPL MC IBOV', 'PETR4 VALE3 ITUB4 AAPL MC']]) {
+    const r = C.interpretar(t);
+    assert.ok(r.erro, t);
+    assert.equal(r.sugestao, s, t);
+    assert.equal(C.interpretar(s).acao, 'COMPARAR');
+  }
+  assert.ok(C.sugerir('PETR4 VAL').some((x) => x.texto === 'PETR4 VALE3'));
+  assert.ok(C.sugerir('PETR4 VALE3 ib').some((x) => x.texto === 'PETR4 VALE3 IBOV'));
+});
+test('lista de comparação: limite, repetição e conteúdo estranho', () => {
+  const K = P.comparador, base = P.ativos.achar('PETR4');
+  for (const l of [null, 'x', ['PETR4', 'PETR4'], ['<b>'], [1], ['__proto__'], ['IBOV', 'V', 'MC', 'AAPL', 'VALE3']]) assert.ok(!K.valida(l), JSON.stringify(l));
+  assert.ok(K.definir([]));
+  for (const c of ['VALE3', 'ibov', 'NYSE:F', 'ouro']) assert.equal(K.incluir(c, base), null, c);
+  assert.match(K.incluir('AAPL', base), /até 5/);
+  K.tirar('IBOV');
+  assert.match(K.incluir('PETR4', base), /já está/);
+  assert.match(K.incluir('VALE3', base), /já está/);
+  assert.match(K.incluir('ZZZZ', base), /não encontrado/);
+  assert.deepEqual(K.pares(P.ativos.achar('VALE3')).map((a) => a.codigo), ['NYSE:F', 'GOLD']);
 });
