@@ -87,6 +87,10 @@ Troque "Painel de Mercado" nestes arquivos:
 
 Não use nome ou marca de outra empresa, como Bloomberg. Não mude `painel-mercado:` em `js/preferencias.js`: isso apagaria os favoritos de quem já usa.
 
+## A cada três meses: empresas dos índices
+
+O CAC 40, o DAX e o Euro Stoxx 50 trocam empresas, quase sempre em março, junho, setembro e dezembro. O Dow Jones muda sem data certa. As listas ficam em `js/simbolos.js`, em `cac`, `dax`, `stoxx` e `dow`. Peça ao Claude: `CORRIGIR: atualizar as empresas dos índices`. A opção "Todas as ações" e o mapa de calor se atualizam sozinhos.
+
 ## Uma vez por ano
 
 - **Datas do Copom e do Fed:** atualize `dados/eventos-fixos.json` com as datas dos sites oficiais. As de 2027 já estão lá. O painel avisa quando faltarem menos de 60 dias para a lista acabar.

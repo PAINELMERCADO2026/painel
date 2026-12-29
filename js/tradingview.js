@@ -59,6 +59,8 @@
           if (esta === tentativa) clearTimeout(prazo);
           espera.remove();
           area.setAttribute('data-pronto', 'sim');
+          // Um pequeno ajuste faz o componente medir a altura de novo: às vezes ele corta a lista.
+          setTimeout(function () { area.style.height = o.altura + 1 + 'px'; }, 2000);
         });
       });
       vigia.observe(caixa, { childList: true, subtree: true });
@@ -100,9 +102,9 @@
     return item;
   }
 
-  function lista(bloco, grupo) {
+  function lista(bloco, grupo, alturaMaxima) {
     return montar(bloco, {
-      componente: 'market-overview', atraso: grupo.atraso, altura: grupo.itens.length * 60 + 24,
+      componente: 'market-overview', atraso: grupo.atraso, altura: Math.min(grupo.itens.length * 60 + 24, alturaMaxima || Infinity),
       descricao: 'Cotações: ' + grupo.nome,
       config: {
         title: grupo.nome,
@@ -115,18 +117,29 @@
 
   /* Tabela com último, variação, abertura, máxima, mínima e fechamento anterior.
      No celular as colunas não cabem: usa a lista simples. */
-  var REDUCAO = 0.8;
+  var REDUCAO = 0.8, ALTURA_TABELA = 520;
   function tabela(bloco, grupo) {
-    if (raiz.matchMedia('(max-width: 767px)').matches) return lista(bloco, grupo);
+    var itens = grupo.secoes.reduce(function (r, x) { return r.concat(x.itens); }, []);
+    if (raiz.matchMedia('(max-width: 767px)').matches) return lista(bloco, { nome: grupo.nome, atraso: grupo.atraso, itens: itens }, 744);
+    var linhas = itens.length + (grupo.secoes.length > 1 ? grupo.secoes.length : 0);
     return montar(bloco, {
       componente: 'market-quotes', atraso: grupo.atraso, densa: true, descricao: 'Tabela de cotações: ' + grupo.nome,
-      altura: Math.ceil((92 + 36 * (grupo.itens.length + (grupo.secoes.length > 1 ? grupo.secoes.length : 0))) * REDUCAO),
+      altura: Math.min(Math.ceil((92 + 36 * linhas) * REDUCAO), ALTURA_TABELA),
       config: {
         symbolsGroups: grupo.secoes.map(function (x) {
           return { name: x.nome, symbols: x.itens.map(function (i) { return { name: i.simbolo, displayName: i.nome }; }) };
         }),
         width: '100%', height: '100%', showSymbolLogo: false, isTransparent: true, colorTheme: 'dark', locale: 'br'
       }
+    });
+  }
+
+  // Todas as ações de um país, com busca e filtros do próprio TradingView.
+  function todas(bloco, grupo) {
+    return montar(bloco, {
+      componente: 'screener', atraso: grupo.atraso, densa: true, altura: ALTURA_TABELA, descricao: 'Todas as ações: ' + grupo.nome,
+      config: { width: '100%', height: '100%', defaultColumn: 'overview', defaultScreen: 'most_capitalized', market: grupo.mercado,
+        showToolbar: true, isTransparent: true, colorTheme: 'dark', locale: 'br' }
     });
   }
 
@@ -198,5 +211,5 @@
     raiz.addEventListener('online', function () { montados.slice().forEach(function (m) { m.recarregar(); }); });
   }
 
-  P.tradingview = { tabela: tabela, lista: lista, faixa: faixa, mapa: mapa, noticias: noticias, eventos: eventos, altas: altas, grafico: grafico, perfil: perfil, financas: financas, analise: analise };
+  P.tradingview = { tabela: tabela, todas: todas, lista: lista, faixa: faixa, mapa: mapa, noticias: noticias, eventos: eventos, altas: altas, grafico: grafico, perfil: perfil, financas: financas, analise: analise };
 })(typeof window !== 'undefined' ? window : globalThis);

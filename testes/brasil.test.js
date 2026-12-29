@@ -9,7 +9,7 @@ const codigos = itens.map((i) => i.simbolo);
 // Confere o formato, não a lista exata: trocar um ativo não pode parar a publicação.
 test('todo ativo tem nome e símbolo bem escritos, e nenhum grupo está vazio', () => {
   for (const i of itens) {
-    assert.match(i.simbolo, /^([A-Z_]+:)?[A-Z0-9]+!?$/, i.simbolo);
+    assert.match(i.simbolo, /^([A-Z_]+:)?[A-Z0-9_]+!?$/, i.simbolo);
     assert.ok(i.nome.trim().length > 1, i.simbolo);
   }
   for (const g of S.todos()) assert.ok(g.itens.length || g.componente, g.nome);

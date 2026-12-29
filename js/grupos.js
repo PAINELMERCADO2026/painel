@@ -19,7 +19,7 @@
     function carregar(g) {
       if (atual) atual.parar();
       atual = g.fonte === 'binance' ? P.cripto.montar(bloco, g)
-        : g.secoes ? P.tradingview.tabela(bloco, g) : g.conjunto ? P.tradingview.mapa(bloco, g) : g.componente === 'hotlists' ? P.tradingview.altas(bloco, g) : P.tradingview.lista(bloco, g);
+        : g.componente === 'screener' ? P.tradingview.todas(bloco, g) : g.secoes ? P.tradingview.tabela(bloco, g) : g.conjunto ? P.tradingview.mapa(bloco, g) : g.componente === 'hotlists' ? P.tradingview.altas(bloco, g) : P.tradingview.lista(bloco, g);
     }
 
     // Grupo com subdivisão, como ações por setor, ganha uma lista de escolha.
@@ -32,7 +32,9 @@
       }));
       function abrir() {
         var x = g.subgrupos.filter(function (y) { return y.id === selecao.value; })[0];
-        carregar({ nome: x.nome, fonte: g.fonte, atraso: g.atraso, itens: x.itens });
+        nota.textContent = x.nota || g.nota || '';
+        nota.hidden = !nota.textContent;
+        carregar({ nome: x.nome, fonte: g.fonte, atraso: x.atraso || g.atraso, itens: x.itens, secoes: x.secoes, componente: x.componente, mercado: x.mercado });
       }
       selecao.value = P.preferencias.ler(memoria, g.subgrupos[0].id, function (v) {
         return g.subgrupos.some(function (x) { return x.id === v; });

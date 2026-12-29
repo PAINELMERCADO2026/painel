@@ -90,7 +90,8 @@
       fechar.addEventListener('click', function () { d.close(); });
       d.append(el('h2', { texto: 'Comandos', atributos: { id: 'ajuda-titulo' } }),
         el('p', { texto: 'Abra a barra com / ou Ctrl+K. Esc fecha. Se o atalho não responder, clique fora do gráfico antes: os componentes do TradingView prendem o teclado.' }),
-        el('table', {}, [el('tbody', {}, [['PETR4', '', 'Digite o código ou o nome de um ativo para abrir o gráfico']].concat(P.comandos.COMANDOS).map(function (c) {
+        el('table', {}, [el('tbody', {}, [['PETR4', '', 'Digite o código ou o nome de um ativo para abrir o gráfico'],
+          ['NYSE:F', '', 'Abre qualquer ação, mesmo fora das listas: a bolsa, dois pontos e o código. Bolsas: NYSE, NASDAQ, EURONEXT, XETR, BME, MIL, SIX e BMFBOVESPA']].concat(P.comandos.COMANDOS).map(function (c) {
           return el('tr', {}, [el('th', { texto: c[0] + (c[1] === 'ativo' ? ' PETR4' : ''), atributos: { scope: 'row' } }), el('td', { texto: c[2] })]);
         }))]), fechar);
     }

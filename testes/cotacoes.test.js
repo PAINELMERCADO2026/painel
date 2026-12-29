@@ -17,7 +17,7 @@ test('atraso declarado em cada grupo e nenhum símbolo recusado em uso', () => {
     assert.ok(['Tempo real', 'Atraso de 15 min', 'Diário'].includes(g.atraso));
     for (const i of g.itens) {
       assert.ok(!S.recusados.includes(i.simbolo), i.simbolo);
-      if (/^(NASDAQ|NYSE|AMEX|BMFBOVESPA|EURONEXT|BME):/.test(i.simbolo)) assert.equal(g.atraso, 'Atraso de 15 min');
+      if (/^(NASDAQ|NYSE|AMEX|BMFBOVESPA|EURONEXT|BME|OMXHEX):/.test(i.simbolo)) assert.equal(g.atraso, 'Atraso de 15 min');
       if (/^(INDEX|SSE|XETR|SIX|MIL):/.test(i.simbolo)) assert.equal(g.atraso, 'Diário');
     }
   }

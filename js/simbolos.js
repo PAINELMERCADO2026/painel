@@ -37,6 +37,15 @@
       itens: secoes.reduce(function (r, x) { return r.concat(x[1]); }, []) };
   }
 
+  // 'AAPL=Apple KO=Coca-Cola' vira uma lista de ativos da mesma bolsa. No nome, "_" é espaço.
+  function lote(bolsa, texto) {
+    return texto.split(' ').map(function (x) { var p = x.split('='); return s(p[1].replace(/_/g, ' '), bolsa + ':' + p[0]); });
+  }
+  function pais(mercado, nome, atraso) {
+    return { id: mercado, nome: nome, componente: 'screener', mercado: mercado, atraso: atraso, itens: [],
+      nota: 'Todas as ações listadas neste país' + (atraso === DIA ? ', com valores do último fechamento.' : ', com atraso de 15 min.') + ' A lista completa gratuita não existe para França, Holanda e Reino Unido.' };
+  }
+
   P.simbolos = {
     faixa: { id: 'faixa', nome: 'Faixa', fonte: 'tradingview', atraso: RT, itens: [usdbrl, sp, ndx, dji, vix, eur, dxy, brent, ouro] },
     brasil: [
@@ -72,18 +81,20 @@
         ['Bolsas', [sp, ndx, dji, s('Russell 2000 (CFD)', 'FOREXCOM:US2000', { referencia: 'Russell 2000', reserva: 'AMEX:IWM' }), vix]],
         ['Dólar', [dxy, eur]]
       ]),
-      tabela('tecnologia', 'Tecnologia', D15, '', [
-        ['Tecnologia', [s('Apple', 'NASDAQ:AAPL'), s('Microsoft', 'NASDAQ:MSFT'), s('Nvidia', 'NASDAQ:NVDA'), s('Alphabet, Google', 'NASDAQ:GOOGL'),
-          s('Amazon', 'NASDAQ:AMZN'), s('Meta', 'NASDAQ:META'), s('Tesla', 'NASDAQ:TSLA'), s('Broadcom', 'NASDAQ:AVGO'), s('AMD', 'NASDAQ:AMD'), s('Netflix', 'NASDAQ:NFLX')]]
+      // Composição desde 29/06/2026, quando a Alphabet substituiu a Verizon.
+      tabela('dow', 'Dow Jones 30', D15, 'As 30 empresas do índice. Role a tabela para ver todas.', [
+        ['Tecnologia', lote('NASDAQ', 'AAPL=Apple MSFT=Microsoft NVDA=Nvidia GOOGL=Alphabet,_Google AMZN=Amazon CSCO=Cisco').concat(lote('NYSE', 'IBM=IBM CRM=Salesforce'))],
+        ['Finanças', lote('NYSE', 'JPM=JPMorgan GS=Goldman_Sachs V=Visa AXP=American_Express TRV=Travelers')],
+        ['Consumo', lote('NYSE', "HD=Home_Depot MCD=McDonald's PG=Procter_&_Gamble DIS=Disney KO=Coca-Cola NKE=Nike").concat(lote('NASDAQ', 'WMT=Walmart'))],
+        ['Saúde', lote('NYSE', 'UNH=UnitedHealth JNJ=Johnson_&_Johnson MRK=Merck,_EUA').concat(lote('NASDAQ', 'AMGN=Amgen'))],
+        ['Indústria e energia', lote('NYSE', 'CAT=Caterpillar BA=Boeing CVX=Chevron MMM=3M SHW=Sherwin-Williams').concat(lote('NASDAQ', 'HON=Honeywell'))]
       ]),
-      tabela('setores', 'Bancos e saúde', D15, '', [
-        ['Bancos e pagamentos', [s('JPMorgan', 'NYSE:JPM'), s('Bank of America', 'NYSE:BAC'), s('Goldman Sachs', 'NYSE:GS'), s('Visa', 'NYSE:V')]],
-        ['Saúde', [s('Eli Lilly', 'NYSE:LLY'), s('Johnson & Johnson', 'NYSE:JNJ')]]
+      tabela('outras', 'Outras gigantes', D15, '', [
+        ['Tecnologia', lote('NASDAQ', 'META=Meta TSLA=Tesla AVGO=Broadcom AMD=AMD NFLX=Netflix')],
+        ['Bancos, saúde e energia', lote('NYSE', 'BAC=Bank_of_America LLY=Eli_Lilly XOM=ExxonMobil')]
       ]),
-      tabela('consumo', 'Consumo e energia', D15, '', [
-        ['Consumo', [s('Walmart', 'NASDAQ:WMT'), s('Coca-Cola', 'NYSE:KO'), s('Disney', 'NYSE:DIS')]],
-        ['Energia e indústria', [s('ExxonMobil', 'NYSE:XOM'), s('Chevron', 'NYSE:CVX'), s('Boeing', 'NYSE:BA')]]
-      ])
+      { id: 'todas', nome: 'Todas as ações', fonte: 'tradingview', componente: 'screener', mercado: 'america', atraso: DIA, itens: [],
+        nota: 'Mais de 8 mil ações da NYSE, Nasdaq e outras bolsas dos EUA, com valores do último fechamento. Em Filtros dá para buscar e filtrar.' }
     ],
     europa: [
       tabela('indices', 'Índices', RT, NOTA_CFD, [
@@ -98,20 +109,56 @@
           s('SMI, Suíça (CFD)', 'CAPITALCOM:SW20', { referencia: 'SMI', reserva: 'OANDA:CH20CHF' })
         ]]
       ]),
-      tabela('euronext', 'Paris, Amsterdã, Madri', D15, 'Preços em euros.', [
-        ['Paris', [s('LVMH', 'EURONEXT:MC'), s('TotalEnergies', 'EURONEXT:TTE'), s('Airbus', 'EURONEXT:AIR')]],
-        ['Amsterdã', [s('ASML', 'EURONEXT:ASML')]],
-        ['Madri', [s('Santander', 'BME:SAN'), s('Inditex, dona da Zara', 'BME:ITX')]]
+      // Composição de 22/12/2026. A revisão da Euronext de 10/12/2026 não mudou o índice.
+      tabela('cac', 'CAC 40', D15, 'As 40 empresas do índice francês, em euros. Role a tabela para ver todas.', [
+        ['França', lote('EURONEXT', "MC=LVMH OR=L'Oréal RMS=Hermès TTE=TotalEnergies AIR=Airbus SU=Schneider_Electric SAF=Safran SAN=Sanofi AI=Air_Liquide BNP=BNP_Paribas " +
+          'CS=AXA EL=EssilorLuxottica ENGI=Engie DG=Vinci HO=Thales GLE=Société_Générale ACA=Crédit_Agricole ORA=Orange BN=Danone MT=ArcelorMittal ' +
+          'STMPA=STMicroelectronics LR=Legrand SGO=Saint-Gobain DSY=Dassault_Systèmes VIE=Veolia PUB=Publicis ML=Michelin CAP=Capgemini KER=Kering EN=Bouygues ' +
+          'ENX=Euronext RI=Pernod_Ricard ERF=Eurofins BVI=Bureau_Veritas URW=Unibail-Rodamco-Westfield AC=Accor FGR=Eiffage CA=Carrefour STLAP=Stellantis RNO=Renault')]
       ]),
-      tabela('frankfurt', 'Frankfurt, Zurique, Milão', DIA, 'Valores do último fechamento. Frankfurt e Milão em euros, Zurique em francos suíços.', [
-        ['Frankfurt', [s('SAP', 'XETR:SAP'), s('Siemens', 'XETR:SIE'), s('Allianz', 'XETR:ALV'), s('Volkswagen', 'XETR:VOW3')]],
-        ['Zurique', [s('Nestlé', 'SIX:NESN'), s('Novartis', 'SIX:NOVN')]],
-        ['Milão', [s('Eni', 'MIL:ENI'), s('Ferrari', 'MIL:RACE')]]
+      // Composição de 22/12/2026, já com a revisão da STOXX válida desde 21/12/2026.
+      tabela('dax', 'DAX 40', DIA, 'As 40 empresas do índice alemão, em euros, com valores do último fechamento. Role a tabela para ver todas.', [
+        ['Alemanha', lote('XETR', 'SAP=SAP SIE=Siemens ALV=Allianz AIR=Airbus,_Frankfurt DTE=Deutsche_Telekom ENR=Siemens_Energy MUV2=Munich_Re DHL=DHL IFX=Infineon DB1=Deutsche_Börse ' +
+          'DBK=Deutsche_Bank BAYN=Bayer SHL=Siemens_Healthineers EOAN=E.ON RWE=RWE BAS=BASF RHM=Rheinmetall MBG=Mercedes-Benz BMW=BMW DTG=Daimler_Truck ' +
+          'HNR1=Hannover_Re CBK=Commerzbank HEI=Heidelberg_Materials FRE=Fresenius ADS=Adidas HOT=Hochtief MRK=Merck,_Alemanha MTX=MTU_Aero_Engines BEI=Beiersdorf CON=Continental ' +
+          'VNA=Vonovia VOW3=Volkswagen SY1=Symrise HEN3=Henkel G1A=GEA FME=Fresenius_Medical_Care QIA=Qiagen BNR=Brenntag ZAL=Zalando G24=Scout24')]
       ]),
-      tabela('novayork', 'Europeias em Nova York', D15, 'Preços em dólares. ADR é um recibo de ações de empresa estrangeira. A bolsa de Londres não libera as cotações para componentes gratuitos.', [
-        ['Reino Unido', [s('Shell (ADR)', 'NYSE:SHEL'), s('AstraZeneca', 'NYSE:AZN'), s('HSBC (ADR)', 'NYSE:HSBC'), s('BP (ADR)', 'NYSE:BP'), s('Unilever (ADR)', 'NYSE:UL'), s('Barclays (ADR)', 'NYSE:BCS')]],
-        ['Suíça e Dinamarca', [s('UBS', 'NYSE:UBS'), s('Novo Nordisk (ADR)', 'NYSE:NVO')]]
-      ])
+      // Composição desde 21/09/2026. Mistura bolsas com atrasos diferentes, por isso não tem um selo único.
+      { id: 'stoxx', nome: 'Euro Stoxx 50', fonte: 'tradingview', componente: 'tabela', misto: true,
+        nota: 'As 50 empresas do índice da zona do euro. Ao lado do preço, D indica atraso de 15 min e E, valor do último fechamento.',
+        secoes: [
+          { nome: 'França', itens: lote('EURONEXT', "MC=LVMH TTE=TotalEnergies OR=L'Oréal SAN=Sanofi SU=Schneider_Electric AI=Air_Liquide AIR=Airbus RMS=Hermès DG=Vinci BNP=BNP_Paribas SAF=Safran EL=EssilorLuxottica CS=AXA BN=Danone SGO=Saint-Gobain ENGI=Engie") },
+          { nome: 'Alemanha', itens: lote('XETR', 'SAP=SAP SIE=Siemens ALV=Allianz DTE=Deutsche_Telekom ENR=Siemens_Energy MBG=Mercedes-Benz BAYN=Bayer IFX=Infineon MUV2=Munich_Re DHL=DHL BAS=BASF BMW=BMW DB1=Deutsche_Börse DBK=Deutsche_Bank ADS=Adidas RHM=Rheinmetall') },
+          { nome: 'Holanda e Bélgica', itens: lote('EURONEXT', 'ASML=ASML PRX=Prosus INGA=ING ADYEN=Adyen AD=Ahold_Delhaize ABI=AB_InBev ARGX=argenx') },
+          { nome: 'Espanha', itens: lote('BME', 'IBE=Iberdrola SAN=Santander BBVA=BBVA ITX=Inditex,_dona_da_Zara') },
+          { nome: 'Itália', itens: lote('MIL', 'ENEL=Enel ISP=Intesa_Sanpaolo UCG=UniCredit ENI=Eni RACE=Ferrari') },
+          { nome: 'Finlândia', itens: lote('OMXHEX', 'NDA_FI=Nordea NOKIA=Nokia') }
+        ], itens: [] },
+      { id: 'paises', nome: 'Outros países', fonte: 'tradingview', rotulo: 'País', subgrupos: [
+        tabela('reino-unido', 'Reino Unido, em Nova York', D15, 'Preços em dólares. ADR é um recibo de ações de empresa estrangeira. A bolsa de Londres não libera as cotações para componentes gratuitos.', [
+          ['Reino Unido', lote('NYSE', 'SHEL=Shell_(ADR) AZN=AstraZeneca HSBC=HSBC_(ADR) BP=BP_(ADR) UL=Unilever_(ADR) BCS=Barclays_(ADR) GSK=GSK_(ADR) RIO=Rio_Tinto_(ADR) DEO=Diageo_(ADR) ' +
+            'BTI=British_American_Tobacco_(ADR) NGG=National_Grid_(ADR) LYG=Lloyds_(ADR) NWG=NatWest_(ADR) RELX=RELX_(ADR) HLN=Haleon_(ADR) SNN=Smith_&_Nephew_(ADR) IHG=InterContinental_Hotels_(ADR) ' +
+            'PUK=Prudential_(ADR) PSO=Pearson_(ADR) WPP=WPP_(ADR)').concat(lote('NASDAQ', 'VOD=Vodafone_(ADR) CCEP=Coca-Cola_Europacific ARM=Arm_(ADR)'))]
+        ]),
+        tabela('holanda', 'Holanda', D15, 'Preços em euros.', [
+          ['Amsterdã', lote('EURONEXT', 'ASML=ASML SHELL=Shell,_Amsterdã UNA=Unilever,_Amsterdã PRX=Prosus REN=RELX,_Amsterdã INGA=ING ADYEN=Adyen AD=Ahold_Delhaize WKL=Wolters_Kluwer UMG=Universal_Music ' +
+            'ASM=ASM_International HEIA=Heineken PHIA=Philips KPN=KPN ABN=ABN_Amro DSFIR=dsm-firmenich NN=NN_Group AKZA=AkzoNobel BESI=BE_Semiconductor AGN=Aegon ASRNL=ASR EXO=Exor IMCD=IMCD WDP=WDP CVC=CVC RAND=Randstad MICC=Magnum_Ice_Cream')]
+        ]),
+        tabela('iberia', 'Espanha, Bélgica e Finlândia', D15, 'Preços em euros.', [
+          ['Madri', lote('BME', 'ITX=Inditex,_dona_da_Zara IBE=Iberdrola SAN=Santander BBVA=BBVA')],
+          ['Bruxelas', lote('EURONEXT', 'ABI=AB_InBev ARGX=argenx')],
+          ['Helsinque', lote('OMXHEX', 'NOKIA=Nokia NDA_FI=Nordea')]
+        ]),
+        tabela('italia', 'Itália e Suíça', DIA, 'Valores do último fechamento. Itália em euros, Suíça em francos suíços.', [
+          ['Milão', lote('MIL', 'UCG=UniCredit ISP=Intesa_Sanpaolo ENEL=Enel ENI=Eni RACE=Ferrari PRY=Prysmian G=Generali')],
+          ['Zurique', lote('SIX', 'NESN=Nestlé NOVN=Novartis')]
+        ])
+      ] },
+      // Um país desconhecido faz o TradingView mostrar as ações dos EUA sem avisar: confira na tela ao trocar.
+      { id: 'todas', nome: 'Todas as ações', fonte: 'tradingview', rotulo: 'País', subgrupos: [
+        pais('germany', 'Alemanha', DIA), pais('italy', 'Itália', DIA), pais('spain', 'Espanha', D15), pais('switzerland', 'Suíça', DIA), pais('denmark', 'Dinamarca', D15),
+        pais('finland', 'Finlândia', D15), pais('poland', 'Polônia', DIA), pais('austria', 'Áustria', DIA), pais('greece', 'Grécia', D15), pais('hungary', 'Hungria', D15)
+      ] }
     ],
     mundo: [
       { id: 'asia', nome: 'Ásia', fonte: 'tradingview', atraso: DIA, nota: 'Valores do último fechamento de cada bolsa.', itens: [
@@ -143,7 +190,10 @@
     // Um conjunto desconhecido faz o TradingView mostrar o S&P 500 sem avisar: confira na tela ao trocar.
     mapa: [
       { id: 'brasil', nome: 'Brasil, Ibovespa', fonte: 'tradingview', atraso: D15, conjunto: 'IBOV' },
-      { id: 'eua', nome: 'EUA, S&P 500', fonte: 'tradingview', atraso: DIA, conjunto: 'SPX500' }
+      { id: 'eua', nome: 'EUA, S&P 500', fonte: 'tradingview', atraso: DIA, conjunto: 'SPX500' },
+      { id: 'nasdaq', nome: 'EUA, Nasdaq 100', fonte: 'tradingview', atraso: DIA, conjunto: 'NASDAQ100' },
+      { id: 'eua-todas', nome: 'EUA, todas', fonte: 'tradingview', atraso: DIA, conjunto: 'AllUSA' },
+      { id: 'dax', nome: 'Alemanha, DAX', fonte: 'tradingview', atraso: DIA, conjunto: 'DAX' }
     ],
     // Testados em 29/12/2026 e recusados ou vazios nos componentes gratuitos.
     recusados: ['SP:SPX', 'NASDAQ:NDX', 'DJ:DJI', 'TVC:RUT', 'TVC:VIX', 'TVC:SX5E', 'TVC:UKX', 'TVC:NI225', 'TVC:HSI', 'TVC:SHCOMP',
@@ -156,8 +206,9 @@
     var r = [P.simbolos.faixa];
     ['brasil', 'eua', 'europa', 'mundo', 'moedas'].forEach(function (k) {
       P.simbolos[k].forEach(function (g) {
+        if (g.misto) return; // os mesmos ativos já estão nos outros grupos, com o atraso certo
         if (!g.subgrupos) { r.push(g); return; }
-        g.subgrupos.forEach(function (x) { r.push({ id: x.id, nome: x.nome, fonte: g.fonte, atraso: g.atraso, itens: x.itens }); });
+        g.subgrupos.forEach(function (x) { r.push({ id: x.id, nome: x.nome, fonte: g.fonte, atraso: x.atraso || g.atraso, componente: x.componente, itens: x.itens }); });
       });
     });
     return r;

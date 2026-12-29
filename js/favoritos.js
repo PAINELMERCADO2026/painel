@@ -6,7 +6,7 @@
 
   // Só códigos do catálogo, sem repetição, até 30. Qualquer outra coisa é recusada.
   function valida(l) {
-    return Array.isArray(l) && l.length <= MAXIMO && l.every(function (c) { return typeof c === 'string' && c.length <= 20 && P.ativos.lista.some(function (a) { return a.codigo === c; }); }) &&
+    return Array.isArray(l) && l.length <= MAXIMO && l.every(function (c) { return typeof c === 'string' && c.length <= 20 && (P.ativos.achar(c) || {}).codigo === c; }) &&
       new Set(l).size === l.length;
   }
   function atual() {

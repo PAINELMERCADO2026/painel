@@ -157,6 +157,10 @@ Depende do site no ar.
 - O painel é publicado pelo agendamento, pelo botão Run workflow e a cada mudança de arquivo.
 - **Ampliação internacional, 29/12/2026, a pedido da pessoa:** blocos Estados Unidos e Europa em tabela densa do TradingView, com último, variação, abertura, máxima, mínima e fechamento anterior. No celular, lista simples.
 - Símbolos conferidos em 29/12/2026 no componente real. Paris, Amsterdã e Madri têm atraso de 15 min; Frankfurt, Zurique e Milão mostram o último fechamento; Londres vem vazia, então as empresas britânicas usam a negociação em Nova York.
+- **Empresas dos índices, 29/12/2026:** CAC 40, DAX 40, Dow Jones 30 e Euro Stoxx 50 completos. Todos os símbolos mostraram preço no componente real. Composições: CAC 40 e DAX pela lista de 22/12/2026 da Snowball Analytics, com os comunicados da Euronext e da STOXX de dezembro; Dow Jones pela aktiencheck.de (22/12/2026) e pelo comunicado da S&P de junho; Euro Stoxx 50 montado a partir da lista da STOXX e das revisões de 2025 e 2026.
+- "Todas as ações" usa o rastreador do TradingView. Funcionou com EUA (8.477 ações), Alemanha (1.720), Polônia, Itália, Suíça, Espanha, Finlândia, Dinamarca, Grécia, Áustria e Hungria. França, Holanda, Bélgica e Reino Unido não existem na versão gratuita: o componente mostra os EUA sem avisar. Suécia e Noruega vêm vazias.
+- Holanda não usa o nome AEX, porque a composição atual completa não foi confirmada.
+- Qualquer ação abre pelo código completo, como NYSE:F.
 - A lista de maiores altas dos EUA foi testada e recusada: traz quase só empresas minúsculas.
 - Visual de terminal com identidade própria: fonte monoespaçada, blocos retos e destaque em ciano, no lugar do lilás. A regra do projeto proíbe o laranja sobre preto e outras marcas visuais da Bloomberg.
 - Licença MIT, com "Autores do Painel de Mercado" no lugar de um nome pessoal.

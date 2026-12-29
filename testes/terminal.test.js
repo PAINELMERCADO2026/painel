@@ -42,7 +42,7 @@ test('sugestões ao digitar', () => {
 test('todo ativo tem código único e símbolo de gráfico', () => {
   const c = P.ativos.lista.map((a) => a.codigo);
   assert.equal(new Set(c).size, c.length);
-  for (const a of P.ativos.lista) assert.match(a.tv, /^[A-Z_]+:[A-Z0-9!]+$/);
+  for (const a of P.ativos.lista) assert.match(a.tv, /^[A-Z_]+:[A-Z0-9!_]+$/);
   assert.ok(P.ativos.lista.some((a) => a.empresa) && P.ativos.lista.some((a) => a.cripto));
 });
 test('favoritos: inclui, ordena, limita e exporta', () => {
@@ -88,4 +88,23 @@ test('apagar meus dados leva favoritos, alertas e preferências', () => {
   P.preferencias.gravar('alertas', []); P.preferencias.gravar('aba', 'x'); mem.set('de-outro-site', '1');
   assert.ok(P.preferencias.apagarTudo() >= 3);
   assert.deepEqual([...mem.keys()], ['de-outro-site']);
+});
+
+test('ação fora das listas abre pelo código completo, e só em bolsa conhecida', () => {
+  const r = C.interpretar('nyse:f');
+  assert.equal(r.ativo.tv, 'NYSE:F');
+  assert.equal(r.ativo.atraso, 'Atraso de 15 min');
+  assert.equal(P.ativos.achar('XETR:MRK').nome, 'Merck, Alemanha');
+  assert.equal(P.ativos.achar('MRK').tv, 'NYSE:MRK');
+  for (const t of ['JAVASCRIPT:ALERT', 'CONSTRUCTOR:X', 'NYSE:', 'NYSE:A B', 'HTTPS://X.COM']) assert.ok(C.interpretar(t).erro, t);
+});
+test('índices completos: CAC 40, DAX 40, Dow 30 e Euro Stoxx 50 sem repetição', () => {
+  const S = P.simbolos, g = (l, id) => l.find((x) => x.id === id);
+  for (const [x, n] of [[g(S.europa, 'cac'), 40], [g(S.europa, 'dax'), 40], [g(S.eua, 'dow'), 30], [g(S.europa, 'stoxx'), 50]]) {
+    const c = x.secoes.flatMap((y) => y.itens.map((i) => i.simbolo));
+    // Folga para trocas de empresa entre uma revisão do índice e outra.
+    assert.ok(Math.abs(c.length - n) <= 2, x.nome);
+    assert.equal(new Set(c).size, c.length, x.nome);
+  }
+  for (const y of g(S.europa, 'stoxx').secoes) for (const i of y.itens) assert.ok(P.ativos.lista.some((a) => a.tv === i.simbolo), i.simbolo);
 });
