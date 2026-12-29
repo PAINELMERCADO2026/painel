@@ -15,7 +15,8 @@
     { id: 'alertas', titulo: 'Alertas de cripto' },
     { id: 'conversor', titulo: 'Conversor de moedas' },
     { id: 'indicadores', titulo: 'Indicadores' },
-    { id: 'noticias', titulo: 'Notícias' },
+    { id: 'noticias', titulo: 'Últimas notícias' },
+    { id: 'manchetes', titulo: 'Mercados internacionais' },
     { id: 'calendario', titulo: 'Calendário' }
   ];
 
@@ -59,6 +60,11 @@
 
   // Notícias.
   ligar('noticias', function (b) { return P.noticias.ligar(b); });
+  ligar('manchetes', function (b) {
+    b.barra.replaceChildren(P.seguro.elemento('p', { classe: 'bloco-nota', texto: 'Manchetes do TradingView, em inglês. A escolha é deles.' }));
+    b.barra.hidden = false;
+    return P.tradingview.noticias(b);
+  });
 
   // Calendário.
   ligar('calendario', function (b) { P.calendario.ligar(b); });

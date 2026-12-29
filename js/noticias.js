@@ -4,8 +4,8 @@
   var P = raiz.Painel = raiz.Painel || {};
   var ARQUIVO = 'dados/noticias.json';
   var RELER = 5 * 60000, VALIDADE = 48 * 3600000, COLETA_PARADA = 6 * 3600000;
-  var SITES = ['agenciabrasil.ebc.com.br', 'www.bcb.gov.br', 'agenciadenoticias.ibge.gov.br', 'www.federalreserve.gov', 'www.ecb.europa.eu'];
-  var FILTROS = [['todas', 'Todas'], ['brasil', 'Brasil'], ['mundo', 'Mundo'], ['economia', 'Economia'], ['empresas', 'Empresas'], ['cripto', 'Cripto']];
+  var SITES = ['agenciabrasil.ebc.com.br', 'www12.senado.leg.br', 'www.eia.gov', 'www.bcb.gov.br', 'agenciadenoticias.ibge.gov.br', 'www.federalreserve.gov', 'www.ecb.europa.eu'];
+  var FILTROS = [['todas', 'Todas'], ['brasil', 'Brasil'], ['mundo', 'Internacional'], ['economia', 'Economia'], ['empresas', 'Empresas'], ['cripto', 'Cripto']];
   var AVISO_DEMO = 'DEMONSTRAÇÃO: VALORES FICTÍCIOS';
 
   function txt(v, n) { return typeof v === 'string' && v.length > 0 && v.length <= n; }
@@ -53,6 +53,17 @@
     return m.length ? m.join(', ') : i.criterios.length ? 'Publicada há pouco' : 'Sem critério de relevância';
   }
 
+  // Uma linha por manchete, como em um terminal: número, hora, título e fonte.
+  function compacta(i, n, agora) {
+    var el = P.seguro.elemento, f = P.formatos, hoje = f.data(agora) === f.data(i.publicado);
+    var quando = el('time', { texto: hoje ? f.hora(new Date(i.publicado)) : f.data(i.publicado).slice(0, 5), atributos: { datetime: i.publicado, title: f.dataHora(i.publicado) + ' (Brasília)' } });
+    var titulo = el('h3', {}, [P.seguro.link(i.url, i.titulo)]);
+    titulo.title = i.titulo;
+    if (i.idioma === 'en') titulo.lang = 'en';
+    return el('li', { classe: i.destaque ? 'nl nl-forte' : 'nl' }, [el('span', { classe: 'nl-numero', texto: String(n + 1) }), quando, titulo,
+      el('span', { classe: 'nl-fonte', texto: i.fonte + (i.tambem.length ? ' +' + i.tambem.length : '') })]);
+  }
+
   function linha(i, agora) {
     var el = P.seguro.elemento;
     var quando = el('time', { texto: idade(i.publicado, agora), atributos: { datetime: i.publicado, title: P.formatos.dataHora(i.publicado) + ' (Brasília)' } });
@@ -83,11 +94,11 @@
 
   /* Devolve { parar }. area: onde ficam os filtros, dentro da barra do bloco. */
   function montar(bloco, area) {
-    var el = P.seguro.elemento, FONTE = 'órgãos oficiais e Agência Brasil';
+    var el = P.seguro.elemento, FONTE = 'Agência Brasil, Agência Senado e órgãos oficiais';
     var dados = null, espera = null, demo = false, busca = '', relogio = null, lista = null;
     var nomes = FILTROS.map(function (f) { return f[0]; });
     var filtro = P.preferencias.ler('noticias-filtro', 'todas', function (v) { return nomes.indexOf(v) >= 0; });
-    var ordem = P.preferencias.ler('noticias-ordem', 'relevancia', function (v) { return v === 'relevancia' || v === 'horario'; });
+    var ordem = P.preferencias.ler('noticias-ordem', 'horario', function (v) { return v === 'relevancia' || v === 'horario'; });
 
     function seletor(rotulo, opcoes, atual, aoMudar) {
       var s = el('select', {}, opcoes.map(function (o) { var x = el('option', { texto: o[1] }); x.value = o[0]; return x; }));
@@ -101,15 +112,23 @@
       busca = simples(String(t || '')).trim();
       chip.textContent = 'Buscando “' + busca + '”. Limpar';
       chip.hidden = !busca;
-      if (busca) { filtro = 'todas'; area.querySelector('select').value = 'todas'; }
+      if (busca) { filtro = 'todas'; marcar(); }
       mostrar();
     }
     var novas = el('button', { classe: 'botao not-novas', texto: 'Há manchetes novas. Mostrar', atributos: { type: 'button', hidden: '' } });
     novas.addEventListener('click', function () { dados = espera; mostrar(); });
-    area.replaceChildren(el('div', { classe: 'subgrupo not-filtros' }, [
-      seletor('Assunto', FILTROS, filtro, function (v) { filtro = v; P.preferencias.gravar('noticias-filtro', v); }),
-      seletor('Ordem', [['relevancia', 'Relevância'], ['horario', 'Horário']], ordem, function (v) { ordem = v; P.preferencias.gravar('noticias-ordem', v); })
+    var abas = FILTROS.map(function (f) {
+      var b = el('button', { texto: f[1], atributos: { type: 'button' } });
+      b.addEventListener('click', function () { filtro = f[0]; P.preferencias.gravar('noticias-filtro', filtro); marcar(); mostrar(); });
+      return b;
+    });
+    function marcar() { abas.forEach(function (b, n) { b.setAttribute('aria-pressed', String(FILTROS[n][0] === filtro)); }); }
+    marcar();
+    area.replaceChildren(el('div', { classe: 'not-barra' }, [
+      el('div', { classe: 'grupos', atributos: { role: 'group', 'aria-label': 'Assunto' } }, abas),
+      el('div', { classe: 'subgrupo' }, [seletor('Ordem', [['horario', 'Mais recentes'], ['relevancia', 'Relevância']], ordem, function (v) { ordem = v; P.preferencias.gravar('noticias-ordem', v); })])
     ]), novas, chip);
+    area.hidden = false;
 
     function mostrar() {
       if (!dados) return;
@@ -117,11 +136,11 @@
       novas.hidden = true;
       var agora = demo ? dados.gerado : Date.now(), parada = !demo && agora - dados.gerado > COLETA_PARADA;
       var itens = escolher(dados.itens, filtro, ordem, agora, busca);
-      lista = el('ul', { classe: 'not-lista' }, itens.map(function (i) { return linha(i, agora); }));
+      lista = el('ul', { classe: 'not-lista' }, itens.map(function (i, n) { return ordem === 'horario' ? compacta(i, n, agora) : linha(i, agora); }));
       bloco.definirEstado(parada ? 'desatualizado' : 'dados', {
         fonte: demo ? 'fictícia' : FONTE,
         mensagem: 'Desatualizado: a coleta automática não roda desde ' + P.formatos.dataHora(dados.gerado) + ' (Brasília).',
-        notaHorario: (demo ? 'Exemplo de ' : 'Coletado em ') + P.formatos.dataHora(dados.gerado) + ' (Brasília)',
+        notaHorario: 'Em amarelo, os destaques. ' + (demo ? 'Exemplo de ' : 'Coletado em ') + P.formatos.dataHora(dados.gerado) + ' (Brasília)',
         conteudo: el('div', { classe: 'noticias', atributos: { tabindex: '0', role: 'region', 'aria-label': 'Lista de notícias' } }, [
           demo ? el('p', { classe: 'faixa-demo', texto: AVISO_DEMO }) : null, demo ? null : avisoFontes(dados.fontes),
           itens.length ? lista : el('p', { classe: 'not-vazia', texto: busca ? 'Nenhuma manchete carregada com “' + busca + '”.' : filtro === 'todas' ? 'Nenhuma notícia nas últimas 48 horas.' : 'Nenhuma notícia deste assunto nas últimas 48 horas.' })
@@ -175,17 +194,7 @@
     return { buscarTexto: buscarTexto, parar: function () { clearInterval(relogio); relogio = null; document.removeEventListener('visibilitychange', voltou); } };
   }
 
-  // Duas origens: as manchetes do painel e, separado e identificado, o componente do TradingView.
-  function ligar(bloco) {
-    var lista = null, abas = P.grupos.origens(bloco, 'Origem das notícias', [
-      ['Selecionadas', function (area) { lista = montar(bloco, area); return lista; }],
-      ['TradingView (EUA, em inglês)', function (area) {
-        area.replaceChildren(P.seguro.elemento('p', { classe: 'bloco-nota', texto: 'Complemento do TradingView sobre o S&P 500. Não passa pelos critérios do painel.' }));
-        return P.tradingview.noticias(bloco, 'FOREXCOM:SPXUSD');
-      }]
-    ]);
-    return { buscarTexto: function (t) { abas.abrir(0); lista.buscarTexto(t); } };
-  }
+  function ligar(bloco) { return montar(bloco, bloco.barra); }
 
   P.noticias = { ligar: ligar, conferir: conferir, escolher: escolher, idade: idade, motivo: motivo };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -192,10 +192,11 @@
   var financas = ficha('financials', 460, 'Dados financeiros', false, { displayMode: 'regular', largeChartUrl: '' });
   var analise = ficha('technical-analysis', 460, 'Análise técnica', true, { interval: '1D', showIntervalTabs: true, displayMode: 'single' });
 
-  function noticias(bloco, simbolo) {
+  // Só o idioma inglês traz manchetes: em português o componente mostra erro (testado em 29/12/2026).
+  function noticias(bloco) {
     return montar(bloco, {
-      componente: 'timeline', altura: 600, descricao: 'Notícias do TradingView, em inglês',
-      config: { feedMode: 'symbol', symbol: simbolo, displayMode: 'regular', isTransparent: true, colorTheme: 'dark', locale: 'br', width: '100%', height: '100%' }
+      componente: 'timeline', altura: 330, descricao: 'Manchetes internacionais do TradingView, em inglês',
+      config: { feedMode: 'all_symbols', displayMode: 'regular', isTransparent: true, colorTheme: 'dark', locale: 'en', width: '100%', height: '100%' }
     });
   }
 

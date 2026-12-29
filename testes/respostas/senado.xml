@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:base="https://www12.senado.leg.br/noticias" xml:lang="pt-br">
+  <link rel="self" href="https://www12.senado.leg.br/noticias/atom.xml" type="application/atom+xml" />
+  <title type="html">Senado Notícias</title>
+  <updated>2014-09-06T10:37:42-03:00</updated>
+  <entry>
+    <title>SUS deverá distribuir cordão de girassóis para identificar pessoas com deficiências ocultas</title>
+    <link rel="alternate" type="text/html" href="https://www12.senado.leg.br/noticias/materias/2026/12/29/sus-devera-distribuir-cordao-de-girassois-para-identificar-pessoas-com-deficiencias-ocultas" />
+    <published>2026-12-29T15:16:55-03:00</published>
+    <updated>2026-12-29T15:18:02-03:00</updated>
+  </entry>
+</feed>
