@@ -41,6 +41,7 @@
   function lote(bolsa, texto) {
     return texto.split(' ').map(function (x) { var p = x.split('='); return s(p[1].replace(/_/g, ' '), bolsa + ':' + p[0]); });
   }
+  function mapaDe(conjunto, nome, atraso) { return { id: conjunto.toLowerCase(), nome: nome, conjunto: conjunto, atraso: atraso, itens: [] }; }
   function pais(mercado, nome, atraso) {
     return { id: mercado, nome: nome, componente: 'screener', mercado: mercado, atraso: atraso, itens: [],
       nota: 'Todas as ações listadas neste país' + (atraso === DIA ? ', com valores do último fechamento.' : ', com atraso de 15 min.') + ' A lista completa gratuita não existe para França, Holanda e Reino Unido.' };
@@ -188,12 +189,19 @@
       ] }
     ],
     // Um conjunto desconhecido faz o TradingView mostrar o S&P 500 sem avisar: confira na tela ao trocar.
+    // Todos conferidos em 29/12/2026. Recusados: França, Reino Unido, Holanda, Japão, China continental e Coreia do Sul.
     mapa: [
-      { id: 'brasil', nome: 'Brasil, Ibovespa', fonte: 'tradingview', atraso: D15, conjunto: 'IBOV' },
-      { id: 'eua', nome: 'EUA, S&P 500', fonte: 'tradingview', atraso: DIA, conjunto: 'SPX500' },
-      { id: 'nasdaq', nome: 'EUA, Nasdaq 100', fonte: 'tradingview', atraso: DIA, conjunto: 'NASDAQ100' },
-      { id: 'eua-todas', nome: 'EUA, todas', fonte: 'tradingview', atraso: DIA, conjunto: 'AllUSA' },
-      { id: 'dax', nome: 'Alemanha, DAX', fonte: 'tradingview', atraso: DIA, conjunto: 'DAX' }
+      { id: 'eua', nome: 'EUA', fonte: 'tradingview', atraso: DIA, conjunto: 'SPX500', nota: 'As empresas do S&P 500, com a variação do último fechamento.' },
+      { id: 'brasil', nome: 'Brasil', fonte: 'tradingview', atraso: D15, conjunto: 'IBOV', nota: 'As empresas do Ibovespa.' },
+      { id: 'europa', nome: 'Europa', fonte: 'tradingview', rotulo: 'País', nota: 'O mapa gratuito não tem França, Reino Unido e Holanda. As cotações do CAC 40 e das maiores britânicas e holandesas estão no bloco Europa.', subgrupos: [
+        mapaDe('DAX', 'Alemanha, DAX', DIA), mapaDe('SIXSMI', 'Suíça, SMI', DIA), mapaDe('FTSEMIB', 'Itália, FTSE MIB', DIA), mapaDe('IBEX35', 'Espanha, IBEX 35', D15),
+        mapaDe('OMXS30', 'Suécia, OMX 30', D15), mapaDe('OMXCOPOMXC25', 'Dinamarca, OMX 25', D15), mapaDe('HELSINKI25', 'Finlândia, Helsinque 25', D15),
+        mapaDe('GPWWIG20', 'Polônia, WIG20', DIA), mapaDe('ATHEXFTSE', 'Grécia, FTSE/ATHEX', D15)
+      ] },
+      { id: 'asia', nome: 'Ásia', fonte: 'tradingview', rotulo: 'Mercado', nota: 'O mapa gratuito não tem Japão, China continental e Coreia do Sul.', subgrupos: [
+        mapaDe('HSTECH', 'Hong Kong, tecnologia chinesa', DIA), mapaDe('HSCEI', 'Hong Kong, grandes empresas chinesas', DIA),
+        mapaDe('SENSEX', 'Índia, Sensex', DIA), mapaDe('IDX30', 'Indonésia, IDX 30', DIA)
+      ] }
     ],
     // Testados em 29/12/2026 e recusados ou vazios nos componentes gratuitos.
     recusados: ['SP:SPX', 'NASDAQ:NDX', 'DJ:DJI', 'TVC:RUT', 'TVC:VIX', 'TVC:SX5E', 'TVC:UKX', 'TVC:NI225', 'TVC:HSI', 'TVC:SHCOMP',

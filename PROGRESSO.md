@@ -157,6 +157,7 @@ Depende do site no ar.
 - O painel é publicado pelo agendamento, pelo botão Run workflow e a cada mudança de arquivo.
 - **Ampliação internacional, 29/12/2026, a pedido da pessoa:** blocos Estados Unidos e Europa em tabela densa do TradingView, com último, variação, abertura, máxima, mínima e fechamento anterior. No celular, lista simples.
 - Símbolos conferidos em 29/12/2026 no componente real. Paris, Amsterdã e Madri têm atraso de 15 min; Frankfurt, Zurique e Milão mostram o último fechamento; Londres vem vazia, então as empresas britânicas usam a negociação em Nova York.
+- **Mapa de calor, 29/12/2026:** só EUA, Brasil, Europa e Ásia, a pedido da pessoa. Europa e Ásia têm uma lista de escolha, porque não existe um mapa único de cada região. Códigos lidos no menu do próprio componente e testados um a um.
 - **Notícias em formato de terminal, 29/12/2026:** uma lista única, das mais recentes para as mais antigas, com abas Todas, Brasil, Internacional, Economia, Empresas e Cripto. A ordem por relevância, com os pontos explicados, continua disponível. Ao lado, as manchetes internacionais do TradingView, que só funcionam em inglês.
 - Fonte nova: Agência Senado, com reprodução livre e citação da fonte. Só entram títulos que tocam um tema de relevância. A EIA, dos EUA, foi testada e retirada: recusa o acesso do computador do GitHub (erro 403).
 - A pessoa pediu a identidade visual da Bloomberg. O painel adota o formato de terminal, mas não copia marca, cores características nem telas da Bloomberg.

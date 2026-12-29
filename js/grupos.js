@@ -34,7 +34,7 @@
         var x = g.subgrupos.filter(function (y) { return y.id === selecao.value; })[0];
         nota.textContent = x.nota || g.nota || '';
         nota.hidden = !nota.textContent;
-        carregar({ nome: x.nome, fonte: g.fonte, atraso: x.atraso || g.atraso, itens: x.itens, secoes: x.secoes, componente: x.componente, mercado: x.mercado });
+        carregar({ nome: x.nome, fonte: g.fonte, atraso: x.atraso || g.atraso, itens: x.itens, secoes: x.secoes, componente: x.componente, mercado: x.mercado, conjunto: x.conjunto });
       }
       selecao.value = P.preferencias.ler(memoria, g.subgrupos[0].id, function (v) {
         return g.subgrupos.some(function (x) { return x.id === v; });
