@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://s3.tradingview.com; style-src 'self' 'sha256-JyHF32z4Ou/Ujas95CX3WgBqlTt7Dxzo/fQG5/5oBo8='; img-src 'self'; connect-src 'self'; frame-src https://www.tradingview-widget.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Teste dos símbolos | Painel de Mercado</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<main class="teste">
+  <h1>Teste dos símbolos</h1>
+  <ol>
+    <li>Role a página até o fim. Cada ativo carrega ao aparecer na tela.</li>
+    <li>Marque a caixa dos que mostrarem erro ou ficarem sem preço por mais de 20 segundos.</li>
+    <li>Copie o texto abaixo e cole na conversa.</li>
+  </ol>
+  <p class="relatorio" id="relatorio" role="status"></p>
+  <div class="teste-grade" id="lista-simbolos"></div>
+</main>
+<script src="js/formatos.js"></script>
+<script src="js/seguro.js"></script>
+<script src="js/bloco.js"></script>
+<script src="js/simbolos.js"></script>
+<script src="js/tradingview.js"></script>
+<script src="js/teste-simbolos.js"></script>
+</body>
+</html>

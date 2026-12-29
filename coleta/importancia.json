@@ -1,0 +1,45 @@
+{
+ "_ajuda": "Importância das divulgações do IBGE, pelo número do produto. O que não estiver aqui tem importância baixa.",
+ "produtos": {
+  "9256": [
+   "IPCA, inflação oficial",
+   "alta"
+  ],
+  "9260": [
+   "IPCA-15, prévia da inflação",
+   "alta"
+  ],
+  "9300": [
+   "PIB trimestral",
+   "alta"
+  ],
+  "9171": [
+   "Desemprego, PNAD Contínua mensal",
+   "alta"
+  ],
+  "9173": [
+   "PNAD Contínua trimestral",
+   "alta"
+  ],
+  "9294": [
+   "Produção industrial",
+   "media"
+  ],
+  "9227": [
+   "Vendas do varejo",
+   "media"
+  ],
+  "9229": [
+   "Volume de serviços",
+   "media"
+  ],
+  "9258": [
+   "INPC, inflação das famílias de menor renda",
+   "media"
+  ],
+  "9282": [
+   "IPP, preços ao produtor",
+   "media"
+  ]
+ }
+}

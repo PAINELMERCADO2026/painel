@@ -1,0 +1,5 @@
+dados/*.json
+!dados/eventos-fixos.json
+__pycache__/
+*.tmp
+previa.html

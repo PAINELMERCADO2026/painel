@@ -1,0 +1,150 @@
+{
+ "count": 13,
+ "page": 1,
+ "totalPages": 1,
+ "items": [
+  {
+   "id": 4358,
+   "titulo": "Pesquisa Industrial Mensal: Produção Física - Brasil",
+   "data_divulgacao": "03/02/2027 12:00:00",
+   "tipo_id": 1,
+   "produto_id": 9294,
+   "ano_referencia_inicio": 2026,
+   "mes_referencia_inicio": 12,
+   "ano_referencia_fim": 0,
+   "mes_referencia_fim": 0
+  },
+  {
+   "id": 4357,
+   "titulo": "Pesquisa Nacional por Amostra de Domicílios Contínua Mensal",
+   "data_divulgacao": "29/01/2027 12:00:00",
+   "tipo_id": 1,
+   "produto_id": 9171,
+   "ano_referencia_inicio": 2026,
+   "mes_referencia_inicio": 12,
+   "ano_referencia_fim": 0,
+   "mes_referencia_fim": 0
+  },
+  {
+   "id": 4355,
+   "titulo": "Pesquisa Mensal de Comércio",
+   "data_divulgacao": "15/01/2027 12:00:00",
+   "tipo_id": 1,
+   "produto_id": 9227,
+   "ano_referencia_inicio": 2026,
+   "mes_referencia_inicio": 11,
+   "ano_referencia_fim": 0,
+   "mes_referencia_fim": 0
+  },
+  {
+   "id": 4350,
+   "titulo": "Sistema Nacional de Pesquisa de Custos e Índices da Construção Civil",
+   "data_divulgacao": "12/01/2027 12:00:00",
+   "tipo_id": 1,
+   "produto_id": 9270,
+   "ano_referencia_inicio": 2026,
+   "mes_referencia_inicio": 12,
+   "ano_referencia_fim": 0,
+   "mes_referencia_fim": 0
+  },
+  {
+   "id": 4349,
+   "titulo": "Índice Nacional de Preços ao Consumidor Amplo",
+   "data_divulgacao": "12/01/2027 12:00:00",
+   "tipo_id": 1,
+   "produto_id": 9256,
+   "ano_referencia_inicio": 2026,
+   "mes_referencia_inicio": 12,
+   "ano_referencia_fim": 0,
+   "mes_referencia_fim": 0
+  },
+  {
+   "id": 4364,
+   "titulo": "Sistema de Contas Nacionais Trimestrais",
+   "data_divulgacao": "02/03/2027 12:00:00",
+   "tipo_id": 1,
+   "produto_id": 9300,
+   "ano_referencia_inicio": 2026,
+   "mes_referencia_inicio": 10,
+   "ano_referencia_fim": 2026,
+   "mes_referencia_fim": 12
+  },
+  {
+   "id": 4346,
+   "titulo": "Índice de Preços ao Produtor - Indústrias Extrativas e de Transformação",
+   "data_divulgacao": "06/01/2027 12:00:00",
+   "tipo_id": 1,
+   "produto_id": 9282,
+   "ano_referencia_inicio": 2026,
+   "mes_referencia_inicio": 11,
+   "ano_referencia_fim": 0,
+   "mes_referencia_fim": 0
+  },
+  {
+   "id": 4345,
+   "titulo": "Pesquisa Nacional por Amostra de Domicílios Contínua Mensal",
+   "data_divulgacao": "29/12/2026 12:00:00",
+   "tipo_id": 1,
+   "produto_id": 9171,
+   "ano_referencia_inicio": 2026,
+   "mes_referencia_inicio": 11,
+   "ano_referencia_fim": 0,
+   "mes_referencia_fim": 0
+  },
+  {
+   "id": 4343,
+   "titulo": "Índice Nacional de Preços ao Consumidor Amplo 15",
+   "data_divulgacao": "23/12/2026 12:00:00",
+   "tipo_id": 1,
+   "produto_id": 9260,
+   "ano_referencia_inicio": 2026,
+   "mes_referencia_inicio": 12,
+   "ano_referencia_fim": 0,
+   "mes_referencia_fim": 0
+  },
+  {
+   "id": 4588,
+   "titulo": "Pesquisa Nacional por Amostra de Domicílios Contínua: Turismo",
+   "data_divulgacao": "10/12/2026 13:00:00",
+   "tipo_id": 2,
+   "produto_id": 17270,
+   "ano_referencia_inicio": 2025,
+   "mes_referencia_inicio": 0,
+   "ano_referencia_fim": 0,
+   "mes_referencia_fim": 0
+  },
+  {
+   "id": 4338,
+   "titulo": "Índice Nacional de Preços ao Consumidor Amplo",
+   "data_divulgacao": "11/12/2026 12:00:00",
+   "tipo_id": 1,
+   "produto_id": 9256,
+   "ano_referencia_inicio": 2026,
+   "mes_referencia_inicio": 11,
+   "ano_referencia_fim": 0,
+   "mes_referencia_fim": 0
+  },
+  {
+   "id": 4336,
+   "titulo": "Pesquisa Mensal de Serviços",
+   "data_divulgacao": "10/12/2026 12:00:00",
+   "tipo_id": 1,
+   "produto_id": 9229,
+   "ano_referencia_inicio": 2026,
+   "mes_referencia_inicio": 10,
+   "ano_referencia_fim": 0,
+   "mes_referencia_fim": 0
+  },
+  {
+   "id": 4332,
+   "titulo": "Sistema de Contas Nacionais Trimestrais",
+   "data_divulgacao": "02/12/2026 12:00:00",
+   "tipo_id": 1,
+   "produto_id": 9300,
+   "ano_referencia_inicio": 2026,
+   "mes_referencia_inicio": 7,
+   "ano_referencia_fim": 2026,
+   "mes_referencia_fim": 9
+  }
+ ]
+}

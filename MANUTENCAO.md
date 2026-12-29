@@ -1,0 +1,117 @@
+# Como manter o painel
+
+O painel se atualiza sozinho. Este guia serve para quando algo parar ou você quiser mudar alguma coisa.
+
+## Todo mês: uma olhada
+
+1. Abra o painel.
+2. Em Indicadores, veja o horário "Coletado em".
+3. Se for de hoje, está tudo certo.
+
+## A atualização de 15 minutos é uma meta
+
+O GitHub pode atrasar ou pular execuções agendadas quando está cheio. Atraso de uma hora, de vez em quando, é normal. As cotações do TradingView e da Binance não dependem disso.
+
+## Saber se a coleta parou
+
+O painel avisa sozinho: depois de 24 horas sem coleta, os blocos mostram "Desatualizado". Para ver o motivo:
+
+1. No repositório, clique em **Actions**.
+2. Clique em **Atualizar e publicar**.
+3. Veja a lista. Verde deu certo e vermelho falhou.
+
+Uma falha isolada não exige nada: a versão anterior continua no ar e a próxima execução tenta de novo. Se várias seguidas falharem, abra a última, clique na etapa em vermelho e copie a mensagem.
+
+## Executar de novo
+
+1. Em **Actions**, clique em **Atualizar e publicar**.
+2. Clique em **Run workflow**.
+3. Clique no botão verde **Run workflow**.
+
+## Depois de 60 dias sem mudanças, o GitHub desliga o agendamento
+
+Isso vale para todo repositório público sem atividade. O site continua no ar, mas os dados envelhecem. **As execuções automáticas podem não contar como atividade, então não conte com elas.** Para religar:
+
+1. Em **Actions**, clique em **Atualizar e publicar**.
+2. Clique em **Enable workflow**.
+3. Execute de novo, como explicado acima.
+
+Para evitar, faça uma pequena mudança a cada dois meses, como corrigir uma palavra no `README.md`. Um lembrete no seu calendário ajuda.
+
+## Editar um arquivo pelo site
+
+1. No repositório, clique no arquivo.
+2. Clique no lápis.
+3. Faça a mudança.
+4. Clique em **Commit changes** e confirme.
+5. Execute de novo, como explicado acima, para não esperar o agendamento.
+
+Os testes rodam antes de publicar. Se a mudança tiver um erro, a execução fica vermelha e o site antigo continua no ar.
+
+## Trocar um ativo
+
+Arquivo: `js/simbolos.js`.
+
+- **Ação da B3:** troque o código e o nome. Exemplo: `['CSNA3', 'CSN']` por `['USIM5', 'Usiminas']`.
+- **Outros ativos:** procure o símbolo no site do TradingView e copie com a bolsa, como `NASDAQ:AAPL`.
+- Mantenha aspas, colchetes e vírgulas.
+- Escreva no nome se for CFD ou ETF.
+
+Os testes conferem só a escrita, não se o símbolo existe. Depois de publicar, abra o grupo no painel e veja se o preço aparece.
+
+## Mudar as notícias
+
+**Palavras e pontos:** edite `coleta/relevancia.json`. Escreva tudo em minúsculas, sem acento.
+
+**Tirar uma fonte:** em `coleta/noticias.py`, na lista `FONTES`, apague o bloco inteiro dela, de `dict(` até `),`.
+
+**Incluir uma fonte** exige mudar quatro pontos:
+
+1. O bloco da fonte em `FONTES`, em `coleta/noticias.py`.
+2. O domínio em `DOMINIOS`, em `coleta/comum.py`.
+3. O domínio em `SITES`, em `js/noticias.js`.
+4. O nome no rodapé do `index.html`.
+
+Antes, confira se os termos do site permitem mostrar as manchetes. É mais seguro pedir ao Claude: `CORRIGIR: incluir a fonte X`, com o endereço do RSS.
+
+## Trocar o nome do painel
+
+Troque "Painel de Mercado" nestes arquivos:
+
+| Arquivo | Onde |
+|---|---|
+| `index.html` | Título da aba e título da página |
+| `privacidade.html` | Título da aba |
+| `js/alertas.js` | Notificação |
+| `js/calendario.js` | Arquivo de agenda, na linha `PRODID` |
+
+Não use nome ou marca de outra empresa, como Bloomberg. Não mude `painel-mercado:` em `js/preferencias.js`: isso apagaria os favoritos de quem já usa.
+
+## Uma vez por ano
+
+- **Datas do Copom e do Fed:** atualize `dados/eventos-fixos.json` com as datas dos sites oficiais. As de 2027 já estão lá. O painel avisa quando faltarem menos de 60 dias para a lista acabar.
+- **Computador do GitHub:** o arquivo `atualizar.yml` usa `ubuntu-24.04`. Um dia o GitHub vai aposentar essa versão e avisar em **Actions**. Peça ao Claude para trocar.
+
+## Tirar o site do ar
+
+1. Em **Actions**, clique em **Atualizar e publicar**.
+2. Clique nos três pontos e em **Disable workflow**. Sem isso, a próxima execução publica o site de novo.
+3. Em **Settings**, clique em **Pages**.
+4. Ao lado do endereço do site, clique nos três pontos.
+5. Clique em **Unpublish site**.
+
+Para voltar, clique em **Enable workflow** e execute de novo.
+
+Para apagar tudo, em **Settings**, role até o fim e clique em **Delete this repository**. Isso não tem volta.
+
+## Limites do serviço gratuito
+
+| Limite | Valor |
+|---|---|
+| Tráfego do site | 100 GB por mês, aproximados |
+| Tamanho do site | 1 GB. O painel tem menos de 1 MB |
+| Uso do Actions em repositório público | Gratuito nos computadores padrão |
+
+O GitHub proíbe uso comercial do Pages, como loja ou serviço pago. Também proíbe usar o Actions com carga desproporcional ou para algo sem relação com o projeto. Aqui, cada execução testa e publica o próprio site, e dura poucos minutos. Se o GitHub reclamar da frequência, troque em `atualizar.yml` o valor `"7,22,37,52 * * * *"` por `"7 * * * *"`, que é uma vez por hora.
+
+Conferido na documentação do GitHub em 29/12/2026.

@@ -1,0 +1,81 @@
+{
+ "value": [
+  {
+   "Indicador": "IPCA",
+   "Data": "2026-12-24",
+   "DataReferencia": "2026",
+   "Mediana": 5.2133,
+   "baseCalculo": 0
+  },
+  {
+   "Indicador": "IPCA",
+   "Data": "2026-12-24",
+   "DataReferencia": "2027",
+   "Mediana": 5.3818,
+   "baseCalculo": 0
+  },
+  {
+   "Indicador": "IPCA",
+   "Data": "2026-12-22",
+   "DataReferencia": "2026",
+   "Mediana": 5.2081,
+   "baseCalculo": 0
+  },
+  {
+   "Indicador": "IPCA",
+   "Data": "2026-12-22",
+   "DataReferencia": "2027",
+   "Mediana": 5.3783,
+   "baseCalculo": 0
+  },
+  {
+   "Indicador": "Selic",
+   "Data": "2026-12-24",
+   "DataReferencia": "2027",
+   "Mediana": 12.75,
+   "baseCalculo": 0
+  },
+  {
+   "Indicador": "Selic",
+   "Data": "2026-12-09",
+   "DataReferencia": "2026",
+   "Mediana": 13.75,
+   "baseCalculo": 0
+  },
+  {
+   "Indicador": "Selic",
+   "Data": "2026-12-08",
+   "DataReferencia": "2026",
+   "Mediana": 13.75,
+   "baseCalculo": 0
+  },
+  {
+   "Indicador": "PIB Total",
+   "Data": "2026-12-24",
+   "DataReferencia": "2026",
+   "Mediana": 1.6725,
+   "baseCalculo": 0
+  },
+  {
+   "Indicador": "PIB Total",
+   "Data": "2026-12-24",
+   "DataReferencia": "2027",
+   "Mediana": 0.6,
+   "baseCalculo": 0
+  },
+  {
+   "Indicador": "Câmbio",
+   "Data": "2026-12-24",
+   "DataReferencia": "2026",
+   "Mediana": 5.675,
+   "baseCalculo": 0
+  },
+  {
+   "Indicador": "Câmbio",
+   "Data": "2026-12-24",
+   "DataReferencia": "2027",
+   "Mediana": 5.55,
+   "baseCalculo": 0
+  }
+ ]
+}

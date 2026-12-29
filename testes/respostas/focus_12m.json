@@ -1,0 +1,46 @@
+{
+ "value": [
+  {
+   "Indicador": "IPCA",
+   "Data": "2026-12-24",
+   "Suavizada": "N",
+   "Mediana": 5.567,
+   "baseCalculo": 0
+  },
+  {
+   "Indicador": "IPCA",
+   "Data": "2026-12-24",
+   "Suavizada": "S",
+   "Mediana": 5.4965,
+   "baseCalculo": 0
+  },
+  {
+   "Indicador": "IPCA",
+   "Data": "2026-12-24",
+   "Suavizada": "N",
+   "Mediana": 5.6068,
+   "baseCalculo": 1
+  },
+  {
+   "Indicador": "IPCA",
+   "Data": "2026-12-24",
+   "Suavizada": "S",
+   "Mediana": 5.5319,
+   "baseCalculo": 1
+  },
+  {
+   "Indicador": "IPCA",
+   "Data": "2026-12-23",
+   "Suavizada": "N",
+   "Mediana": 5.567,
+   "baseCalculo": 0
+  },
+  {
+   "Indicador": "IPCA",
+   "Data": "2026-12-23",
+   "Suavizada": "S",
+   "Mediana": 5.5019,
+   "baseCalculo": 0
+  }
+ ]
+}

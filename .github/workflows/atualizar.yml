@@ -1,0 +1,57 @@
+name: Atualizar e publicar
+
+on:
+  workflow_dispatch:
+  schedule:
+    # A cada 15 minutos, fora dos minutos 0 e 30, que são os mais disputados.
+    - cron: "7,22,37,52 * * * *"
+
+# Nenhuma permissão por padrão. Cada tarefa declara só o que usa.
+permissions: {}
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  montar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Testar
+        run: |
+          python3 -m unittest discover -s testes
+          node --test
+      - name: Coletar
+        run: |
+          python3 coleta/indicadores.py
+          python3 coleta/noticias.py
+          python3 coleta/calendario.py
+      - name: Separar só o que vai ao ar
+        run: |
+          mkdir -p _site
+          cp index.html privacidade.html favicon.svg _site/
+          cp -r css js dados _site/
+          rm -f _site/js/teste-*.js
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+
+  publicar:
+    needs: montar
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

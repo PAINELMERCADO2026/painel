@@ -1,0 +1,22 @@
+{
+ "value": [
+  {
+   "cotacaoCompra": 6.0745000000000005,
+   "cotacaoVenda": 6.0765,
+   "dataHoraCotacao": "2026-12-24 11:08:38.123437",
+   "tipoBoletim": "Fechamento"
+  },
+  {
+   "cotacaoCompra": 6.0509,
+   "cotacaoVenda": 6.0529,
+   "dataHoraCotacao": "2026-12-28 13:04:12.124766",
+   "tipoBoletim": "Fechamento"
+  },
+  {
+   "cotacaoCompra": 6.0652,
+   "cotacaoVenda": 6.0672,
+   "dataHoraCotacao": "2026-12-29 12:02:20.355339",
+   "tipoBoletim": "Intermediário"
+  }
+ ]
+}

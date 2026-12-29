@@ -1,0 +1,273 @@
+{
+ "_ajuda": "Datas copiadas das páginas oficiais. A hora é a do fuso indicado. Atualize quando sair o calendário do ano seguinte (Copom: até junho) e mude conferido_em.",
+ "conferido_em": "2026-12-29",
+ "fontes": [
+  {
+   "instituicao": "Banco Central do Brasil",
+   "documento": "Comunicado nº 45.452, de 23/06/2026",
+   "url": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Comunicado&numero=45452",
+   "observacao": "A ata da reunião de outubro sai na quarta-feira, por causa do feriado."
+  },
+  {
+   "instituicao": "Federal Reserve",
+   "documento": "Calendário revisado, de 12/11/2026",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm",
+   "observacao": "A reunião de 26 e 27/10/2027 não terá decisão de juros. As datas são provisórias até a reunião anterior."
+  }
+ ],
+ "eventos": [
+  {
+   "data": "2027-01-27",
+   "hora": "18:30",
+   "fuso": "America/Sao_Paulo",
+   "titulo": "Decisão do Copom sobre a Selic",
+   "instituicao": "Banco Central do Brasil",
+   "importancia": "alta",
+   "a_partir": true,
+   "provisoria": false,
+   "url": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Comunicado&numero=45452"
+  },
+  {
+   "data": "2027-01-27",
+   "hora": "14:00",
+   "fuso": "America/New_York",
+   "titulo": "Decisão do Fed sobre os juros dos EUA",
+   "instituicao": "Federal Reserve (EUA)",
+   "importancia": "alta",
+   "a_partir": false,
+   "provisoria": true,
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+  },
+  {
+   "data": "2027-02-02",
+   "hora": "08:00",
+   "fuso": "America/Sao_Paulo",
+   "titulo": "Ata do Copom",
+   "instituicao": "Banco Central do Brasil",
+   "importancia": "media",
+   "a_partir": false,
+   "provisoria": false,
+   "url": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Comunicado&numero=45452"
+  },
+  {
+   "data": "2027-03-17",
+   "hora": "18:30",
+   "fuso": "America/Sao_Paulo",
+   "titulo": "Decisão do Copom sobre a Selic",
+   "instituicao": "Banco Central do Brasil",
+   "importancia": "alta",
+   "a_partir": true,
+   "provisoria": false,
+   "url": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Comunicado&numero=45452"
+  },
+  {
+   "data": "2027-03-17",
+   "hora": "14:00",
+   "fuso": "America/New_York",
+   "titulo": "Decisão do Fed sobre os juros dos EUA",
+   "instituicao": "Federal Reserve (EUA)",
+   "importancia": "alta",
+   "a_partir": false,
+   "provisoria": true,
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+  },
+  {
+   "data": "2027-03-23",
+   "hora": "08:00",
+   "fuso": "America/Sao_Paulo",
+   "titulo": "Ata do Copom",
+   "instituicao": "Banco Central do Brasil",
+   "importancia": "media",
+   "a_partir": false,
+   "provisoria": false,
+   "url": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Comunicado&numero=45452"
+  },
+  {
+   "data": "2027-04-28",
+   "hora": "18:30",
+   "fuso": "America/Sao_Paulo",
+   "titulo": "Decisão do Copom sobre a Selic",
+   "instituicao": "Banco Central do Brasil",
+   "importancia": "alta",
+   "a_partir": true,
+   "provisoria": false,
+   "url": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Comunicado&numero=45452"
+  },
+  {
+   "data": "2027-04-28",
+   "hora": "14:00",
+   "fuso": "America/New_York",
+   "titulo": "Decisão do Fed sobre os juros dos EUA",
+   "instituicao": "Federal Reserve (EUA)",
+   "importancia": "alta",
+   "a_partir": false,
+   "provisoria": true,
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+  },
+  {
+   "data": "2027-05-04",
+   "hora": "08:00",
+   "fuso": "America/Sao_Paulo",
+   "titulo": "Ata do Copom",
+   "instituicao": "Banco Central do Brasil",
+   "importancia": "media",
+   "a_partir": false,
+   "provisoria": false,
+   "url": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Comunicado&numero=45452"
+  },
+  {
+   "data": "2027-06-09",
+   "hora": "14:00",
+   "fuso": "America/New_York",
+   "titulo": "Decisão do Fed sobre os juros dos EUA",
+   "instituicao": "Federal Reserve (EUA)",
+   "importancia": "alta",
+   "a_partir": false,
+   "provisoria": true,
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+  },
+  {
+   "data": "2027-06-16",
+   "hora": "18:30",
+   "fuso": "America/Sao_Paulo",
+   "titulo": "Decisão do Copom sobre a Selic",
+   "instituicao": "Banco Central do Brasil",
+   "importancia": "alta",
+   "a_partir": true,
+   "provisoria": false,
+   "url": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Comunicado&numero=45452"
+  },
+  {
+   "data": "2027-06-22",
+   "hora": "08:00",
+   "fuso": "America/Sao_Paulo",
+   "titulo": "Ata do Copom",
+   "instituicao": "Banco Central do Brasil",
+   "importancia": "media",
+   "a_partir": false,
+   "provisoria": false,
+   "url": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Comunicado&numero=45452"
+  },
+  {
+   "data": "2027-07-28",
+   "hora": "14:00",
+   "fuso": "America/New_York",
+   "titulo": "Decisão do Fed sobre os juros dos EUA",
+   "instituicao": "Federal Reserve (EUA)",
+   "importancia": "alta",
+   "a_partir": false,
+   "provisoria": true,
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+  },
+  {
+   "data": "2027-08-04",
+   "hora": "18:30",
+   "fuso": "America/Sao_Paulo",
+   "titulo": "Decisão do Copom sobre a Selic",
+   "instituicao": "Banco Central do Brasil",
+   "importancia": "alta",
+   "a_partir": true,
+   "provisoria": false,
+   "url": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Comunicado&numero=45452"
+  },
+  {
+   "data": "2027-08-10",
+   "hora": "08:00",
+   "fuso": "America/Sao_Paulo",
+   "titulo": "Ata do Copom",
+   "instituicao": "Banco Central do Brasil",
+   "importancia": "media",
+   "a_partir": false,
+   "provisoria": false,
+   "url": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Comunicado&numero=45452"
+  },
+  {
+   "data": "2027-09-15",
+   "hora": "14:00",
+   "fuso": "America/New_York",
+   "titulo": "Decisão do Fed sobre os juros dos EUA",
+   "instituicao": "Federal Reserve (EUA)",
+   "importancia": "alta",
+   "a_partir": false,
+   "provisoria": true,
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+  },
+  {
+   "data": "2027-09-22",
+   "hora": "18:30",
+   "fuso": "America/Sao_Paulo",
+   "titulo": "Decisão do Copom sobre a Selic",
+   "instituicao": "Banco Central do Brasil",
+   "importancia": "alta",
+   "a_partir": true,
+   "provisoria": false,
+   "url": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Comunicado&numero=45452"
+  },
+  {
+   "data": "2027-09-28",
+   "hora": "08:00",
+   "fuso": "America/Sao_Paulo",
+   "titulo": "Ata do Copom",
+   "instituicao": "Banco Central do Brasil",
+   "importancia": "media",
+   "a_partir": false,
+   "provisoria": false,
+   "url": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Comunicado&numero=45452"
+  },
+  {
+   "data": "2027-10-27",
+   "hora": "18:30",
+   "fuso": "America/Sao_Paulo",
+   "titulo": "Decisão do Copom sobre a Selic",
+   "instituicao": "Banco Central do Brasil",
+   "importancia": "alta",
+   "a_partir": true,
+   "provisoria": false,
+   "url": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Comunicado&numero=45452"
+  },
+  {
+   "data": "2027-11-03",
+   "hora": "08:00",
+   "fuso": "America/Sao_Paulo",
+   "titulo": "Ata do Copom",
+   "instituicao": "Banco Central do Brasil",
+   "importancia": "media",
+   "a_partir": false,
+   "provisoria": false,
+   "url": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Comunicado&numero=45452"
+  },
+  {
+   "data": "2027-11-17",
+   "hora": "14:00",
+   "fuso": "America/New_York",
+   "titulo": "Decisão do Fed sobre os juros dos EUA",
+   "instituicao": "Federal Reserve (EUA)",
+   "importancia": "alta",
+   "a_partir": false,
+   "provisoria": true,
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+  },
+  {
+   "data": "2027-12-08",
+   "hora": "18:30",
+   "fuso": "America/Sao_Paulo",
+   "titulo": "Decisão do Copom sobre a Selic",
+   "instituicao": "Banco Central do Brasil",
+   "importancia": "alta",
+   "a_partir": true,
+   "provisoria": false,
+   "url": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Comunicado&numero=45452"
+  },
+  {
+   "data": "2027-12-14",
+   "hora": "08:00",
+   "fuso": "America/Sao_Paulo",
+   "titulo": "Ata do Copom",
+   "instituicao": "Banco Central do Brasil",
+   "importancia": "media",
+   "a_partir": false,
+   "provisoria": false,
+   "url": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Comunicado&numero=45452"
+  }
+ ]
+}

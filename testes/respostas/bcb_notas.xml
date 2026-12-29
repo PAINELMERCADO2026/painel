@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title type="text">RSS - Feeds do BC</title>
+  <entry>
+    <title type="text">BC estabelece novas regras para ampliar a transparência e a proteção dos usuários do Pix</title>
+    <updated>2026-12-28T14:57:57-03:00</updated>
+    <link rel="alternate" href="https://www.bcb.gov.br//detalhenoticia/21377/nota" />
+  </entry>
+  <entry>
+    <title type="text">BC divulga Estatísticas Monetárias e de Crédito à imprensa</title>
+    <updated>2026-12-28T08:34:20-03:00</updated>
+    <link rel="alternate" href="https://www.bcb.gov.br//detalhenoticia/21376/nota" />
+  </entry>
+</feed>

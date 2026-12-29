@@ -1,0 +1,21 @@
+{
+  "_ajuda": "Regras de relevância das notícias. Escreva os termos em minúsculas e sem acento. Só palavras inteiras contam.",
+  "temas": [
+    {"nome": "Juros", "pontos": 40, "termos": ["copom", "selic", "fed", "fomc", "bce", "federal reserve", "federal open market committee", "taxa de juros", "taxas de juros", "juros basicos", "politica monetaria", "monetary policy", "interest rate", "interest rates", "discount rate"]},
+    {"nome": "Inflação, PIB, emprego ou contas públicas", "pontos": 30, "termos": ["inflacao", "ipca", "ipca 15", "inpc", "igp m", "deflacao", "pib", "recessao", "emprego", "empregos", "desemprego", "desocupacao", "caged", "salario minimo", "fiscal", "contas publicas", "divida publica", "deficit", "superavit", "arcabouco", "orcamento", "tributaria", "tributarios", "imposto", "impostos", "inflation", "gdp", "unemployment", "wage", "economic projections"]},
+    {"nome": "Empresas, petróleo, minério ou câmbio", "pontos": 15, "termos": ["petrobras", "mineradora vale", "acoes da vale", "itau", "bradesco", "santander", "banco do brasil", "btg", "ambev", "embraer", "axia", "eletrobras", "sabesp", "gerdau", "csn", "weg", "magazine luiza", "jbs", "petroleo", "minerio", "cambio", "dolar", "ibovespa", "bolsa de valores", "opep", "oil"]}
+  ],
+  "oficial": 20,
+  "fonte_extra": 15,
+  "fonte_extra_maximo": 30,
+  "recencia": [{"horas": 1, "pontos": 20}, {"horas": 3, "pontos": 12}, {"horas": 12, "pontos": 5}],
+  "destaque_minimo": 60,
+  "destaque_maximo": 5,
+  "excluir": ["publicidade", "publieditorial", "conteudo patrocinado", "patrocinado", "curso", "cursos", "horoscopo", "loteria", "loterias", "mega sena", "quina", "lotofacil", "lotomania"],
+  "nao_excluir": ["em curso"],
+  "categorias": {
+    "economia": ["economia", "economico", "economica", "mercado", "mercados", "credito", "pix", "banco central", "comercio", "industria", "safra", "exportacoes", "importacoes", "tarifa", "tarifas"],
+    "empresas": ["petrobras", "mineradora vale", "acoes da vale", "itau", "bradesco", "santander", "banco do brasil", "btg", "ambev", "embraer", "axia", "eletrobras", "sabesp", "gerdau", "csn", "weg", "magazine luiza", "jbs", "empresa", "empresas", "companhia", "fusao", "estatal", "estatais"],
+    "cripto": ["bitcoin", "ethereum", "cripto", "criptomoeda", "criptomoedas", "criptoativos", "ativos virtuais", "stablecoin", "stablecoins", "drex"]
+  }
+}
