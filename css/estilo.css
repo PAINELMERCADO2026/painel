@@ -131,9 +131,10 @@ tbody tr:last-child > * { border-bottom: 0; }
 .bloco-nota { padding: 5px 10px; border-top: 1px solid var(--linha); color: var(--suave); font-size: 12px; }
 .tv-area { position: relative; }
 .tv-area > .tradingview-widget-container { height: 100%; }
-/* Tabela densa: desenhada maior e reduzida a 80%, para caber mais linhas. A redução é a mesma de tradingview.js. */
+/* Tabela densa: desenhada maior e reduzida a 80%, para caber mais linhas. A redução é a mesma de tradingview.js.
+   O carregador grava 100% no elemento, por isso o !important. */
 .tv-densa { overflow: hidden; }
-.tv-densa > .tradingview-widget-container { width: 125%; height: 125%; transform: scale(.8); transform-origin: 0 0; }
+.tv-densa > .tradingview-widget-container { width: 125% !important; height: 125% !important; transform: scale(.8); transform-origin: 0 0; }
 /* Sem isto, o navegador pinta de branco o fundo dos componentes transparentes. */
 .tv-area iframe { color-scheme: light; }
 .tv-espera { position: absolute; padding: 12px 10px; color: var(--suave); }
