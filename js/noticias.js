@@ -4,7 +4,7 @@
   var P = raiz.Painel = raiz.Painel || {};
   var ARQUIVO = 'dados/noticias.json';
   var RELER = 5 * 60000, VALIDADE = 48 * 3600000, COLETA_PARADA = 6 * 3600000;
-  var SITES = ['agenciabrasil.ebc.com.br', 'www12.senado.leg.br', 'www.eia.gov', 'www.bcb.gov.br', 'agenciadenoticias.ibge.gov.br', 'www.federalreserve.gov', 'www.ecb.europa.eu'];
+  var SITES = ['agenciabrasil.ebc.com.br', 'www12.senado.leg.br', 'www.bcb.gov.br', 'agenciadenoticias.ibge.gov.br', 'www.federalreserve.gov', 'www.ecb.europa.eu'];
   var FILTROS = [['todas', 'Todas'], ['brasil', 'Brasil'], ['mundo', 'Internacional'], ['economia', 'Economia'], ['empresas', 'Empresas'], ['cripto', 'Cripto']];
   var AVISO_DEMO = 'DEMONSTRAÇÃO: VALORES FICTÍCIOS';
 

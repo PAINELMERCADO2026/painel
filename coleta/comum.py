@@ -15,7 +15,7 @@ from urllib.parse import urlsplit
 # Única lista de domínios que a coleta pode acessar.
 DOMINIOS = frozenset({
     "api.bcb.gov.br", "olinda.bcb.gov.br", "www.bcb.gov.br", "home.treasury.gov", "servicodados.ibge.gov.br",
-    "agenciabrasil.ebc.com.br", "www12.senado.leg.br", "www.eia.gov", "www.federalreserve.gov", "www.ecb.europa.eu",
+    "agenciabrasil.ebc.com.br", "www12.senado.leg.br", "www.federalreserve.gov", "www.ecb.europa.eu",
 })
 LIMITE_BYTES = 5 * 1024 * 1024
 LIMITE_SEGUNDOS = 20
