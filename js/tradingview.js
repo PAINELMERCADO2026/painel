@@ -60,7 +60,7 @@
           espera.remove();
           area.setAttribute('data-pronto', 'sim');
           // Um pequeno ajuste faz o componente medir a altura de novo: às vezes ele corta a lista.
-          setTimeout(function () { area.style.height = o.altura + 1 + 'px'; }, 2000);
+          setTimeout(function () { area.style.height = o.altura + 1 + 'px'; area.setAttribute('data-ajuste', 'sim'); }, 2000);
         });
       });
       vigia.observe(caixa, { childList: true, subtree: true });

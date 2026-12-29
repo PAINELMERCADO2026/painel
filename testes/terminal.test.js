@@ -4,7 +4,7 @@ const path = require('node:path');
 const mem = new Map();
 Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: (k) => (mem.has(k) ? mem.get(k) : null), setItem: (k, v) => mem.set(k, String(v)), removeItem: (k) => mem.delete(k), key: (i) => [...mem.keys()][i], get length() { return mem.size; } } });
 globalThis.matchMedia = () => ({ matches: false });
-for (const m of ['formatos', 'seguro', 'preferencias', 'simbolos', 'ativos', 'ativo-atual', 'comandos', 'favoritos', 'alertas', 'indicadores', 'conversor', 'acoes']) require(path.join(__dirname, '..', 'js', m + '.js'));
+for (const m of ['formatos', 'seguro', 'preferencias', 'simbolos', 'ativos', 'ativo-atual', 'comandos', 'favoritos', 'alertas', 'indicadores', 'conversor', 'acoes', 'telas']) require(path.join(__dirname, '..', 'js', m + '.js'));
 const P = globalThis.Painel, C = P.comandos;
 
 test('todo comando da lista é entendido e tem ação', () => {
@@ -167,4 +167,31 @@ test('trocar o ativo avisa os blocos uma vez, mesmo que um deles falhe', () => {
   console.error = erro;
   assert.deepEqual(vistos, ['PETR4:', 'PETR4:financas']);
   assert.equal(P.preferencias.ler('grafico-ativo'), 'PETR4');
+});
+
+test('telas prontas são válidas e as salvas são conferidas', () => {
+  const T = P.telas, tela = (o = {}) => ({ id: 't1', nome: 'Minha', blocos: [['grafico', '8', '4']], ...o });
+  assert.equal(new Set(T.IDS).size, T.IDS.length);
+  for (const t of T.PRONTAS) assert.ok(T.valeBlocos(t.blocos), t.nome);
+  assert.equal(T.PRONTAS[0].blocos.length, T.IDS.length);
+  const html = require('node:fs').readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  for (const id of T.IDS) assert.ok(html.includes('id="bloco-' + id + '"'), id);
+  assert.equal((html.match(/id="bloco-/g) || []).length, T.IDS.length);
+  assert.ok(T.valeMinhas([]) && T.valeMinhas([tela()]));
+  for (const l of [null, {}, 'x', [null], [tela(), tela()], [tela({ id: 'padrao' })], [tela({ id: '__proto__' })], [tela({ nome: '' })], [tela({ nome: 'x'.repeat(31) })], [tela({ nome: 5 })], [tela({ blocos: [] })],
+    [tela({ blocos: [['xxx', '4', '3']] })], [tela({ blocos: [['constructor', '4', '3']] })], [tela({ blocos: [['mapa', '5', '3']] })], [tela({ blocos: [['mapa', '4', 3]] })], [tela({ blocos: [['mapa', '4', '3'], ['mapa', '4', '3']] })],
+    Array.from({ length: 7 }, (_, i) => tela({ id: 't' + i }))]) assert.ok(!T.valeMinhas(l), JSON.stringify(l));
+});
+test('arquivo de telas: só entra se for inteiro válido', () => {
+  const doc = (telas, o = {}) => JSON.stringify({ painel: 'painel-de-mercado', versao: 1, telas, ...o }), boa = { nome: 'A', blocos: [['mapa', '12', '4']] };
+  assert.deepEqual(P.telas.lerArquivo(doc([boa])).telas, [boa]);
+  assert.deepEqual(P.telas.lerArquivo(doc([{ ...boa, id: 'padrao', extra: 1 }])).telas, [boa]);
+  for (const r of ['', '{', 'null', '[]', doc([]), doc([boa, { nome: '<b>', blocos: [] }]), doc([boa], { versao: 2 }), doc([boa], { painel: 'x' }), doc(Array(7).fill(boa)), 'x'.repeat(30000), doc([null])]) assert.ok(P.telas.lerArquivo(r).erro, r.slice(0, 40));
+});
+test('comando TELA abre por nome e sugere as telas', () => {
+  assert.equal(C.interpretar('tela brasil').texto, 'BRASIL');
+  assert.equal(C.interpretar('TELA').texto, '');
+  assert.deepEqual(C.sugerir('TELA ').map((x) => x.texto), ['TELA PADRAO', 'TELA ABERTURA', 'TELA BRASIL', 'TELA EUROPA']);
+  assert.deepEqual(C.sugerir('tela e').map((x) => x.texto), ['TELA EUROPA']);
+  assert.equal(C.interpretar('ampliar mapa').texto, 'MAPA');
 });

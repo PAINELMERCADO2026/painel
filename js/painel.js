@@ -81,6 +81,9 @@
   // Se a faixa do ativo falhar, ela fica escondida e o resto do painel segue.
   try { P.ativo.montarFaixa(document.getElementById('ativo-atual')); } catch (erro) { console.error(erro); }
 
+  // Telas montáveis, depois de todos os blocos prontos. Se falhar, vale a disposição padrão.
+  try { P.telas.montar(document.getElementById('telas'), document.getElementById('organizar')); } catch (erro) { console.error(erro); }
+
   // Teclas de função: cada botão executa o comando de mesmo nome.
   document.getElementById('teclas').addEventListener('click', function (e) {
     var b = e.target.closest('button[data-comando]');

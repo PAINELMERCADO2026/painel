@@ -12,7 +12,9 @@
     ['ANALISE', 'ativo', 'Mostra a análise técnica automática. Exemplo: ANALISE PETR4'],
     ['FAV', 'ativo', 'Põe ou tira dos favoritos. Exemplo: FAV PETR4'], ['FAVORITOS', '', 'Abre os favoritos'], ['ALERTAS', '', 'Abre os alertas de cripto'],
     ['CONVERSOR', '', 'Abre o conversor de moedas'], ['NOTICIAS', 'texto', 'Abre as notícias. Com uma palavra, filtra: NOTICIAS PETROBRAS'],
-    ['AGENDA', '', 'Abre o calendário'], ['INDICADORES', '', 'Abre os indicadores'], ['TELA', '', 'Liga ou desliga a tela cheia'], ['AJUDA', '', 'Lista os comandos']
+    ['AGENDA', '', 'Abre o calendário'], ['INDICADORES', '', 'Abre os indicadores'], ['TELA', 'texto', 'Abre uma tela: TELA BRASIL. Sozinho, liga ou desliga a tela cheia'],
+    ['ORGANIZAR', '', 'Move, mede e esconde os blocos'], ['AMPLIAR', 'texto', 'Amplia um bloco: AMPLIAR MAPA. Sozinho, amplia o gráfico. Esc volta'],
+    ['MONITOR', '', 'Tela cheia sem botões, para deixar aberta'], ['AJUDA', '', 'Lista os comandos']
   ];
   // [letra, nome, explicação, ação, só empresa]. Vale depois do ativo, como PETR4 N, ou sozinha para o ativo em uso.
   var FUNCOES = [
@@ -95,6 +97,7 @@
       return comeca.concat(contem);
     }
     if (c && c[1] === 'ativo') return ativos(partes[2], c[0] + ' ', c[0] === 'EMPRESA').slice(0, 8);
+    if (c && c[0] === 'TELA') return P.telas.nomes().map(function (n) { return { texto: 'TELA ' + P.ativos.normal(n), explicacao: 'Abre a tela ' + n }; }).filter(function (x) { return x.texto.indexOf('TELA ' + partes[2]) === 0; }).slice(0, 8);
     // Ativo já escrito, com ou sem a letra: oferece as funções dele.
     var m = /^(.+?)(?: ([A-Z]?))?$/.exec(t), dono = t && !funcao(t) && (P.ativos.achar(t) || (m[2] && P.ativos.achar(m[1])));
     if (dono) {

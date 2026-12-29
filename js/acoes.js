@@ -7,8 +7,10 @@
   function ir(id, aba) {
     if (aba) P.abas.abrir(aba);
     var alvo = document.getElementById('bloco-' + id);
+    var cheio = P.telas.mostrar(id);
     alvo.setAttribute('tabindex', '-1');
     alvo.focus({ preventScroll: true });
+    if (cheio) return;
     alvo.scrollIntoView({ block: 'start', behavior: raiz.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
   function abrirAtivo(a, qual) {
@@ -50,7 +52,10 @@
     NOTICIAS: function (r) { ir('noticias', 'noticias'); if (C.noticias) C.noticias.buscarTexto(r.texto); },
     AGENDA: function () { ir('calendario', 'calendario'); },
     INDICADORES: function () { ir('indicadores', 'indicadores'); },
-    TELA: function () { P.barra.telaCheia(); },
+    TELA: function (r) { if (r.texto) P.telas.abrirPorNome(r.texto); else P.barra.telaCheia(); },
+    ORGANIZAR: function () { P.telas.organizar(); },
+    AMPLIAR: function (r) { P.telas.ampliar(r.texto); },
+    MONITOR: function () { P.telas.monitor(); },
     AJUDA: function () { P.barra.ajuda(); }
   };
 

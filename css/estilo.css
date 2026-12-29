@@ -63,7 +63,8 @@ h1, h2, p { margin: 0; }
 .teclas button:hover span { color: inherit; }
 
 /* Ativo em uso */
-.ativo-atual { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; margin: 3px 4px 0; padding: 2px 8px; border: 1px solid var(--linha); background: var(--bloco); }
+.barra-fixa { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 12px; margin: 3px 4px 0; padding: 2px 8px; border: 1px solid var(--linha); background: var(--bloco); }
+.ativo-atual { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; min-width: 0; }
 .ativo-atual p { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; }
 .ativo-atual strong { margin-right: 8px; color: var(--destaque); font-size: 15px; }
 .ativo-funcoes { display: flex; flex-wrap: wrap; gap: 2px; }
@@ -73,9 +74,24 @@ h1, h2, p { margin: 0; }
 .ajuda-opcao { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
 /* Em telas grandes, o ativo em uso continua visível ao rolar. */
 @media (min-width: 768px) and (min-height: 600px) {
-  .ativo-atual { position: sticky; top: 0; z-index: 4; }
-  .painel .bloco { scroll-margin-top: 40px; }
+  .barra-fixa { position: sticky; top: 0; z-index: 4; }
+  .painel .bloco { scroll-margin-top: var(--fixo, 40px); }
 }
+
+.telas { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; }
+.telas label, .organizar label:not(.botao) { display: flex; align-items: center; gap: 6px; color: var(--suave); font-size: 12px; }
+.telas select, .telas button, .telas-sair, .bloco-topo select, .bloco-topo button, .org-escondidos button, .organizar input[type="text"] {
+  min-height: 26px; padding: 1px 8px; border: 1px solid var(--linha); border-radius: 0; background: var(--topo); color: var(--texto); font: inherit; font-size: 12px; cursor: pointer;
+}
+.telas button:hover, .telas-sair:hover, .bloco-topo button:hover:not(:disabled), .org-escondidos button:hover, .telas button[aria-pressed="true"] { background: var(--destaque); color: #04161a; }
+.organizar { flex: 1 0 100%; padding: 4px 0; border-top: 1px solid var(--linha); }
+.organizar input[type="text"] { cursor: text; }
+.org-linha, .org-escondidos { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.org-escondidos { margin-top: 4px; font-size: 12px; }
+.org-linha .botao { margin: 0; padding: 3px 10px; font-size: 12px; }
+.org-linha .org-concluir { background: var(--destaque); color: #04161a; font-weight: 700; }
+.org-dica, .org-recado { margin-top: 4px; color: var(--suave); font-size: 12px; }
+.org-recado { min-height: 17px; color: var(--aviso); }
 
 /* Abas, só no celular */
 .abas { display: none; }
@@ -88,6 +104,52 @@ h1, h2, p { margin: 0; }
 .coluna > .bloco { flex: 1 1 170px; }
 .coluna > #bloco-grafico { flex: 0 0 auto; }
 
+/* Tela montada: 12 colunas e degraus de 160 px. Os blocos ficam direto na grade. */
+.montada { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: 160px; }
+.montada > .dupla, .montada .colunas, .montada .coluna, .montada > .ferramentas { display: contents; }
+.bloco.escondido:not(.ampliado) { display: none; }
+.montada > .bloco { grid-column: span 4; grid-row: span 3; min-height: 0; overflow: hidden; }
+.montada > .bloco[data-largura="6"] { grid-column: span 6; }
+.montada > .bloco[data-largura="8"] { grid-column: span 8; }
+.montada > .bloco[data-largura="12"] { grid-column: 1 / -1; }
+.montada > .bloco[data-altura="2"] { grid-row: span 2; }
+.montada > .bloco[data-altura="4"] { grid-row: span 4; }
+.montada > #bloco-faixa { grid-row: span 1; }
+@media (max-width: 1023px) {
+  .montada > .bloco { grid-column: span 6; }
+  .montada > .bloco[data-largura="8"] { grid-column: 1 / -1; }
+}
+/* O bloco tem altura certa e o conteúdo ocupa tudo, com rolagem própria. */
+.montada > .bloco > .bloco-corpo, .ampliado > .bloco-corpo { min-height: 0; overflow: auto; }
+.montada > .bloco > :not(.bloco-corpo), .ampliado > :not(.bloco-corpo) { flex: none; }
+.montada .tv-area, .ampliado .tv-area { flex: 1 1 0; height: auto !important; min-height: 120px; }
+.montada #bloco-faixa .tv-area { min-height: 0; }
+.montada .tv-area[data-ajuste], .ampliado .tv-area[data-ajuste] { padding-bottom: 1px; }
+.montada > .bloco .noticias, .ampliado .noticias { flex: 1 1 0; height: auto; min-height: 0; }
+.ampliado.bloco { display: flex; position: fixed; z-index: 6; top: var(--topo-ampliado, 0); right: 0; bottom: 0; left: 0; overflow: hidden; border-color: var(--destaque); }
+.com-ampliado { overflow: hidden; }
+.arrastado { opacity: .45; }
+.organizando .bloco-topo { cursor: grab; }
+.organizando iframe { pointer-events: none; }
+.alvo-antes { box-shadow: inset 5px 0 0 var(--destaque); }
+.alvo-depois { box-shadow: inset -5px 0 0 var(--destaque); }
+.bloco[data-largura="12"].alvo-antes { box-shadow: inset 0 5px 0 var(--destaque); }
+.bloco[data-largura="12"].alvo-depois { box-shadow: inset 0 -5px 0 var(--destaque); }
+
+/* Densidade: muda só o texto do painel, não o interior dos quadros do TradingView. */
+[data-densidade="compacta"] body { font-size: 12px; line-height: 1.3; }
+[data-densidade="compacta"] :is(.nl, th, td, .ag, .ind, .fer-lista li) { padding-top: 2px; padding-bottom: 2px; }
+[data-densidade="compacta"] :is(.nl h3, .ag h4, table) { font-size: 12px; }
+[data-densidade="compacta"] :is(.ind-valor, .conv-resultado) { font-size: 16px; }
+[data-densidade="confortavel"] body { font-size: 15px; line-height: 1.5; }
+[data-densidade="confortavel"] :is(.nl, th, td, .ag, .ind, .fer-lista li) { padding-top: 8px; padding-bottom: 8px; }
+[data-densidade="confortavel"] :is(.nl h3, .ag h4, table, .fer-lista li, .grupos button, .bloco-topo h2) { font-size: 15px; }
+[data-densidade="confortavel"] :is(.nl-fonte, .bloco-nota, .bloco-rodape, .ind-base, .ind-ref, .ind-fonte, .ind-mudanca, .ind-sub, .ag-ics) { font-size: 13px; }
+[data-densidade="confortavel"] .nl { grid-template-columns: 30px 54px minmax(0, 1fr) auto; }
+
+/* Monitor: some tudo o que serve só para mexer. */
+.monitor :is(.teclas, .telas, .cabecalho-botoes, .ativo-funcoes, .bloco-ampliar) { display: none; }
+
 /* Bloco */
 .bloco {
   display: flex; flex-direction: column; min-width: 0;
@@ -98,6 +160,10 @@ h1, h2, p { margin: 0; }
   padding: 2px 10px; min-height: 26px; background: var(--topo); border-bottom: 1px solid var(--linha);
 }
 .bloco-topo h2 { color: var(--destaque); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
+.bloco-topo h2 { margin-right: auto; }
+.bloco-topo button, .bloco-topo select { min-height: 22px; padding: 0 7px; }
+.bloco-topo button:disabled { opacity: .35; cursor: default; }
+.bloco-editar { display: flex; flex-wrap: wrap; gap: 2px; }
 .bloco-tipo { padding: 0 6px; border: 1px solid var(--linha); border-radius: 0; color: var(--suave); font-size: 12px; white-space: nowrap; }
 .bloco-aviso { padding: 5px 10px; color: var(--aviso); font-size: 13px; border-bottom: 1px solid var(--linha); }
 .bloco-corpo { flex: 1; display: flex; flex-direction: column; min-width: 0; overflow-x: auto; }
@@ -306,7 +372,7 @@ tbody tr:last-child > * { border-bottom: 0; }
   .ferramentas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 767px) {
-  .teclas { display: none; }
+  .teclas, .telas, .organizar, .bloco-ampliar, .bloco-editar { display: none !important; }
   .nl { grid-template-columns: 46px minmax(0, 1fr); padding: 8px 10px; }
   .nl-numero { display: none; }
   .nl h3 { white-space: normal; font-size: 14px; }

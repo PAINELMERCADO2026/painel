@@ -59,6 +59,12 @@ Arquivo: `js/simbolos.js`.
 
 Os testes conferem só a escrita, não se o símbolo existe. Depois de publicar, abra o grupo no painel e veja se o preço aparece.
 
+## Telas montáveis
+
+As telas de cada pessoa ficam só no navegador dela: apagar os dados do navegador apaga as telas. Para guardar ou levar a outro computador, use **Organizar** e **Exportar telas**.
+
+As telas prontas ficam em `PRONTAS`, em `js/telas.js`. Cada item é bloco, largura (de 12 partes) e altura (de 2 a 4), como `grafico:8:4`. Um bloco novo precisa entrar também em `IDS`; os testes avisam se faltar.
+
 ## Notícias de uma empresa
 
 `PETR4 N` mostra as manchetes que citam o nome da empresa. As exceções ficam em `js/ativo-atual.js`:

@@ -38,7 +38,11 @@
   <button type="button" data-comando="MAPA">Mapa</button>
   <button type="button" data-comando="FAVORITOS">Favoritos</button>
 </nav>
-<div class="ativo-atual" id="ativo-atual" role="region" aria-label="Ativo em uso" hidden></div>
+<div class="barra-fixa" id="barra-fixa">
+  <div class="ativo-atual" id="ativo-atual" role="region" aria-label="Ativo em uso" hidden></div>
+  <div class="telas" id="telas" role="group" aria-label="Telas" hidden></div>
+  <div class="organizar" id="organizar" role="region" aria-label="Organizar a tela" hidden></div>
+</div>
 <nav class="abas" id="abas" aria-label="Seções do painel">
   <button type="button" data-aba="mercados">Mercados</button>
   <button type="button" data-aba="grafico">Gráfico</button>
@@ -107,6 +111,7 @@
 <script src="js/grafico.js"></script>
 <script src="js/abas.js"></script>
 <script src="js/barra.js"></script>
+<script src="js/telas.js"></script>
 <script src="js/acoes.js"></script>
 <script src="js/painel.js"></script>
 </body>
