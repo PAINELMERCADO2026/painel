@@ -2,6 +2,8 @@ name: Atualizar e publicar
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
   schedule:
     # A cada 15 minutos, fora dos minutos 0 e 30, que são os mais disputados.
     - cron: "7,22,37,52 * * * *"

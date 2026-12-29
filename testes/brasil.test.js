@@ -31,5 +31,5 @@ test('dólar de mercado não se confunde com a PTAX', () => {
 });
 test('Brasil abre nos índices e identificadores não se repetem', () => {
   assert.equal(S.brasil[0].id, 'indices');
-  for (const l of [S.brasil, S.mundo, S.moedas, S.mapa]) assert.equal(new Set(l.map((g) => g.id)).size, l.length);
+  for (const l of [S.brasil, S.eua, S.europa, S.mundo, S.moedas, S.mapa]) assert.equal(new Set(l.map((g) => g.id)).size, l.length);
 });

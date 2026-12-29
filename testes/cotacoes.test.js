@@ -7,7 +7,7 @@ const grupos = S.todos();
 
 test('alternativa nunca usa o nome do ativo original', () => {
   for (const g of grupos) for (const i of g.itens) {
-    if (/^(FOREXCOM|CAPITALCOM|CMCMARKETS|TVC):/.test(i.simbolo)) assert.match(i.nome, /\(CFD\)/, i.simbolo);
+    if (/^(FOREXCOM|CAPITALCOM|CMCMARKETS|TVC|OANDA|PEPPERSTONE):/.test(i.simbolo)) assert.match(i.nome, /\(CFD\)/, i.simbolo);
     if (/:(SHY|IEF|TLT|SPY|QQQ|IWM|VIXY)$/.test(i.simbolo)) assert.match(i.nome, /ETF/, i.simbolo);
     if (i.referencia) assert.notEqual(i.nome, i.referencia);
   }
@@ -17,8 +17,8 @@ test('atraso declarado em cada grupo e nenhum símbolo recusado em uso', () => {
     assert.ok(['Tempo real', 'Atraso de 15 min', 'Diário'].includes(g.atraso));
     for (const i of g.itens) {
       assert.ok(!S.recusados.includes(i.simbolo), i.simbolo);
-      if (/^(NASDAQ|NYSE|AMEX|BMFBOVESPA):/.test(i.simbolo)) assert.equal(g.atraso, 'Atraso de 15 min');
-      if (/^(INDEX|SSE|XETR):/.test(i.simbolo)) assert.equal(g.atraso, 'Diário');
+      if (/^(NASDAQ|NYSE|AMEX|BMFBOVESPA|EURONEXT|BME):/.test(i.simbolo)) assert.equal(g.atraso, 'Atraso de 15 min');
+      if (/^(INDEX|SSE|XETR|SIX|MIL):/.test(i.simbolo)) assert.equal(g.atraso, 'Diário');
     }
   }
 });

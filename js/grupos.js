@@ -19,7 +19,7 @@
     function carregar(g) {
       if (atual) atual.parar();
       atual = g.fonte === 'binance' ? P.cripto.montar(bloco, g)
-        : g.conjunto ? P.tradingview.mapa(bloco, g) : g.componente === 'hotlists' ? P.tradingview.altas(bloco, g) : P.tradingview.lista(bloco, g);
+        : g.secoes ? P.tradingview.tabela(bloco, g) : g.conjunto ? P.tradingview.mapa(bloco, g) : g.componente === 'hotlists' ? P.tradingview.altas(bloco, g) : P.tradingview.lista(bloco, g);
     }
 
     // Grupo com subdivisão, como ações por setor, ganha uma lista de escolha.

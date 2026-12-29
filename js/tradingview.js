@@ -7,7 +7,7 @@
   var LIMITE = 20000;
   var montados = [];
 
-  /* bloco: bloco do painel. o: { componente, config, altura, atraso, descricao }
+  /* bloco: bloco do painel. o: { componente, config, altura, atraso, descricao, densa }
      Devolve { parar }. Só carrega quando chega perto da área visível. */
   function montar(bloco, o) {
     var el = P.seguro.elemento;
@@ -36,7 +36,7 @@
       var espera = el('p', { classe: 'tv-espera', texto: 'Carregando…' });
       var destino = el('div', { classe: 'tradingview-widget-container__widget' });
       var caixa = el('div', { classe: 'tradingview-widget-container' }, [destino]);
-      var area = el('div', { classe: 'tv-area' }, [espera, caixa]);
+      var area = el('div', { classe: o.densa ? 'tv-area tv-densa' : 'tv-area' }, [espera, caixa]);
       area.style.height = o.altura + 'px';
 
       var script = document.createElement('script');
@@ -113,6 +113,23 @@
     });
   }
 
+  /* Tabela com último, variação, abertura, máxima, mínima e fechamento anterior.
+     No celular as colunas não cabem: usa a lista simples. */
+  var REDUCAO = 0.8;
+  function tabela(bloco, grupo) {
+    if (raiz.matchMedia('(max-width: 767px)').matches) return lista(bloco, grupo);
+    return montar(bloco, {
+      componente: 'market-quotes', atraso: grupo.atraso, densa: true, descricao: 'Tabela de cotações: ' + grupo.nome,
+      altura: Math.ceil((70 + grupo.secoes.length * 45 + grupo.itens.length * 45) * REDUCAO),
+      config: {
+        symbolsGroups: grupo.secoes.map(function (x) {
+          return { name: x.nome, symbols: x.itens.map(function (i) { return { name: i.simbolo, displayName: i.nome }; }) };
+        }),
+        width: '100%', height: '100%', showSymbolLogo: false, isTransparent: true, colorTheme: 'dark', locale: 'br'
+      }
+    });
+  }
+
   function faixa(bloco, grupo) {
     return montar(bloco, {
       componente: 'ticker-tape', atraso: grupo.atraso, altura: 84, descricao: 'Faixa de cotações',
@@ -181,5 +198,5 @@
     raiz.addEventListener('online', function () { montados.slice().forEach(function (m) { m.recarregar(); }); });
   }
 
-  P.tradingview = { lista: lista, faixa: faixa, mapa: mapa, noticias: noticias, eventos: eventos, altas: altas, grafico: grafico, perfil: perfil, financas: financas, analise: analise };
+  P.tradingview = { tabela: tabela, lista: lista, faixa: faixa, mapa: mapa, noticias: noticias, eventos: eventos, altas: altas, grafico: grafico, perfil: perfil, financas: financas, analise: analise };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -43,8 +43,7 @@ Para evitar, faça uma pequena mudança a cada dois meses, como corrigir uma pal
 1. No repositório, clique no arquivo.
 2. Clique no lápis.
 3. Faça a mudança.
-4. Clique em **Commit changes** e confirme.
-5. Execute de novo, como explicado acima, para não esperar o agendamento.
+4. Clique em **Commit changes** e confirme. O site é publicado sozinho em poucos minutos.
 
 Os testes rodam antes de publicar. Se a mudança tiver um erro, a execução fica vermelha e o site antigo continua no ar.
 
@@ -56,6 +55,7 @@ Arquivo: `js/simbolos.js`.
 - **Outros ativos:** procure o símbolo no site do TradingView e copie com a bolsa, como `NASDAQ:AAPL`.
 - Mantenha aspas, colchetes e vírgulas.
 - Escreva no nome se for CFD ou ETF.
+- Os grupos dos blocos Estados Unidos e Europa estão em `eua` e `europa`. Cada grupo tem um só tipo de atraso: não misture bolsas com atrasos diferentes.
 
 Os testes conferem só a escrita, não se o símbolo existe. Depois de publicar, abra o grupo no painel e veja se o preço aparece.
 

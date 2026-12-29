@@ -2,12 +2,13 @@
 (function (raiz) {
   'use strict';
   var P = raiz.Painel = raiz.Painel || {};
-  // Ação da B3 (termina em número) ou de Nova York que não seja fundo.
-  var EMPRESAS = /^(BMFBOVESPA:[A-Z0-9]{4}\d{1,2}|(NASDAQ|NYSE):[A-Z.]+)$/;
+  // Ação da B3 (termina em número), dos EUA ou da Europa que não seja fundo.
+  var EMPRESAS = /^(BMFBOVESPA:[A-Z0-9]{4}\d{1,2}|(NASDAQ|NYSE|EURONEXT|BME|XETR|SIX|MIL):[A-Z0-9]+)$/;
   // Outros jeitos de chamar o mesmo ativo.
   var APELIDOS = {
     IBOVESPA: 'IBOV', DOLAR: 'USDBRL', EURO: 'EURBRL', LIBRA: 'GBPBRL', BITCOIN: 'BTCUSDT', BTC: 'BTCUSDT', ETHEREUM: 'ETHUSDT', ETH: 'ETHUSDT',
     SOLANA: 'SOLUSDT', SOL: 'SOLUSDT', OURO: 'GOLD', PRATA: 'SILVER', COBRE: 'COPPER', SOJA: 'SOYBEAN', MILHO: 'CORN', PETROLEO: 'UKOIL', BRENT: 'UKOIL',
+    DAX: 'DE40', FTSE: 'UKXGBP', CAC: 'FR40', IBEX: 'SP35', STOXX: 'EU50', GOOGLE: 'GOOGL',
     WTI: 'USOIL', SP500: 'SPXUSD', NASDAQ: 'NSXUSD', ELET3: 'AXIA3', WIN: 'WIN1!', WDO: 'WDO1!', DI: 'DI11!', DXY: 'DXY'
   };
 

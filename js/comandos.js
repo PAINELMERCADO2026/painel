@@ -5,7 +5,8 @@
 
   // [comando, argumento, explicação]. Argumento: '' nenhum, 'ativo' obrigatório, 'texto' opcional.
   var COMANDOS = [
-    ['BRASIL', '', 'Abre as cotações do Brasil'], ['MUNDO', '', 'Abre as cotações do mundo'], ['MOEDAS', '', 'Abre moedas e commodities'],
+    ['BRASIL', '', 'Abre as cotações do Brasil'], ['EUA', '', 'Abre as cotações dos Estados Unidos'], ['EUROPA', '', 'Abre as cotações da Europa'],
+    ['MUNDO', '', 'Abre Ásia e juros dos EUA'], ['MOEDAS', '', 'Abre moedas e commodities'],
     ['CRIPTO', '', 'Abre as cotações de cripto'], ['ALTAS', '', 'Mostra as maiores altas e baixas da B3'], ['MAPA', '', 'Abre o mapa de calor'],
     ['GRAFICO', '', 'Vai para o gráfico principal'], ['EMPRESA', 'ativo', 'Mostra perfil e dados da empresa. Exemplo: EMPRESA PETR4'],
     ['ANALISE', 'ativo', 'Mostra a análise técnica automática. Exemplo: ANALISE PETR4'],

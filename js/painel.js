@@ -6,7 +6,9 @@
     { id: 'faixa', titulo: 'Faixa de cotações' },
     { id: 'mapa', titulo: 'Mapa de calor' },
     { id: 'brasil', titulo: 'Brasil' },
-    { id: 'mundo', titulo: 'Mundo' },
+    { id: 'eua', titulo: 'Estados Unidos' },
+    { id: 'europa', titulo: 'Europa' },
+    { id: 'mundo', titulo: 'Ásia e juros' },
     { id: 'moedas', titulo: 'Moedas e commodities' },
     { id: 'grafico', titulo: 'Gráfico principal' },
     { id: 'favoritos', titulo: 'Favoritos' },
@@ -46,6 +48,8 @@
     b.definirEstado('vazio', { mensagem: 'Faixa parada', detalhe: 'Seu dispositivo pede menos movimento.', fonte: 'TradingView' });
   });
   ligar('brasil', function (b) { return P.grupos.montar(b, 'brasil', P.simbolos.brasil); });
+  ligar('eua', function (b) { return P.grupos.montar(b, 'eua', P.simbolos.eua); });
+  ligar('europa', function (b) { return P.grupos.montar(b, 'europa', P.simbolos.europa); });
   ligar('mundo', function (b) { return P.grupos.montar(b, 'mundo', P.simbolos.mundo); });
   ligar('moedas', function (b) { return P.grupos.montar(b, 'moedas', P.simbolos.moedas); });
   ligar('mapa', function (b) { return P.grupos.montar(b, 'mapa', P.simbolos.mapa); });
@@ -67,6 +71,12 @@
   P.barra.ligar(document.getElementById('comando'), document.getElementById('comando-lista'), document.getElementById('comando-recado'));
   document.getElementById('botao-ajuda').addEventListener('click', P.barra.ajuda);
   document.getElementById('botao-tela').addEventListener('click', P.barra.telaCheia);
+
+  // Teclas de função: cada botão executa o comando de mesmo nome.
+  document.getElementById('teclas').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-comando]');
+    if (b) P.acoes.executar(P.comandos.interpretar(b.dataset.comando));
+  });
 
   P.relogios.iniciar(document.getElementById('relogios'));
   P.abas.iniciar(document.getElementById('abas'));

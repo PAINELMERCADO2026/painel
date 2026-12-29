@@ -24,6 +24,20 @@
   </div>
   <div class="relogios" id="relogios" role="group" aria-label="Horários e pregões"></div>
 </header>
+<nav class="teclas" id="teclas" aria-label="Atalhos">
+  <button type="button" data-comando="BRASIL">Brasil</button>
+  <button type="button" data-comando="EUA">EUA</button>
+  <button type="button" data-comando="EUROPA">Europa</button>
+  <button type="button" data-comando="MUNDO">Ásia e juros</button>
+  <button type="button" data-comando="MOEDAS">Moedas</button>
+  <button type="button" data-comando="CRIPTO">Cripto</button>
+  <button type="button" data-comando="GRAFICO">Gráfico</button>
+  <button type="button" data-comando="INDICADORES">Indicadores</button>
+  <button type="button" data-comando="NOTICIAS">Notícias</button>
+  <button type="button" data-comando="AGENDA">Calendário</button>
+  <button type="button" data-comando="MAPA">Mapa</button>
+  <button type="button" data-comando="FAVORITOS">Favoritos</button>
+</nav>
 <nav class="abas" id="abas" aria-label="Seções do painel">
   <button type="button" data-aba="mercados">Mercados</button>
   <button type="button" data-aba="grafico">Gráfico</button>
@@ -34,6 +48,10 @@
 <main class="painel" id="conteudo" tabindex="-1">
   <noscript><p>Este painel precisa de JavaScript para funcionar.</p></noscript>
   <section id="bloco-faixa"></section>
+  <div class="dupla">
+    <section id="bloco-eua" data-na-aba="mercados"></section>
+    <section id="bloco-europa" data-na-aba="mercados"></section>
+  </div>
   <div class="colunas">
     <div class="coluna">
       <section id="bloco-brasil" data-na-aba="mercados"></section>

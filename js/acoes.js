@@ -38,6 +38,8 @@
     ALERTAS: function () { ir('alertas', 'mercados'); },
     CONVERSOR: function () { ir('conversor', 'mercados'); },
     BRASIL: function () { grupo('BRASIL', 'brasil'); },
+    EUA: function () { grupo('EUA', 'eua'); },
+    EUROPA: function () { grupo('EUROPA', 'europa'); },
     MUNDO: function () { grupo('MUNDO', 'mundo'); },
     MOEDAS: function () { grupo('MOEDAS', 'moedas', 'moedas'); },
     CRIPTO: function () { grupo('CRIPTO', 'moedas', 'cripto'); },

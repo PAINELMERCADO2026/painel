@@ -111,10 +111,10 @@ Depende do site no ar.
 
 | Item | Resultado |
 |---|---|
-| O link abre sem login, no computador e no celular | A conferir |
-| Todos os blocos mostram dados reais | A conferir |
-| A faixa de demonstração não aparece | A conferir |
-| O console não mostra bloqueio de CSP em recurso necessário | A conferir |
+| O link abre sem login, no computador e no celular | Aprovado no computador em 29/12/2026. Celular a conferir |
+| Todos os blocos mostram dados reais | Indicadores, notícias, calendário e cotações: aprovado em 29/12/2026 |
+| A faixa de demonstração não aparece | Aprovado |
+| O console não mostra bloqueio de CSP em recurso necessário | Aprovado |
 | Selic, IPCA e dólar conferem com os sites oficiais | A conferir |
 | Houve ao menos uma execução agendada | A conferir |
 
@@ -154,7 +154,11 @@ Depende do site no ar.
 - O conversor usa a PTAX de venda do último fechamento. Foi mantido no mesmo arquivo dos indicadores.
 - EMPRESA só aceita ações. Para os outros ativos, o gráfico mostra apenas Gráfico e Análise técnica.
 - Depois de esgotar as tentativas em um site, a coleta não volta a consultá-lo na mesma execução. Assim, um site parado não atrasa os outros.
-- O painel só é publicado pelo agendamento ou pelo botão Run workflow, não a cada mudança de arquivo. Assim, o primeiro envio não gera uma falha antes de o Pages ser ativado.
+- O painel é publicado pelo agendamento, pelo botão Run workflow e a cada mudança de arquivo.
+- **Ampliação internacional, 29/12/2026, a pedido da pessoa:** blocos Estados Unidos e Europa em tabela densa do TradingView, com último, variação, abertura, máxima, mínima e fechamento anterior. No celular, lista simples.
+- Símbolos conferidos em 29/12/2026 no componente real. Paris, Amsterdã e Madri têm atraso de 15 min; Frankfurt, Zurique e Milão mostram o último fechamento; Londres vem vazia, então as empresas britânicas usam a negociação em Nova York.
+- A lista de maiores altas dos EUA foi testada e recusada: traz quase só empresas minúsculas.
+- Visual de terminal com identidade própria: fonte monoespaçada, blocos retos e destaque em ciano, no lugar do lilás. A regra do projeto proíbe o laranja sobre preto e outras marcas visuais da Bloomberg.
 - Licença MIT, com "Autores do Painel de Mercado" no lugar de um nome pessoal.
 - Quando o teclado está preso em um componente do TradingView, os atalhos não chegam ao painel. A ajuda explica.
 

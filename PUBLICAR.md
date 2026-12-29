@@ -78,6 +78,8 @@ Crie o arquivo pelo site:
 
 ## Parte 6: publicar pela primeira vez
 
+O envio dos arquivos já inicia uma execução. Se ela ficou vermelha, é porque o site ainda não estava ativado. Ignore e siga.
+
 34. No alto do repositório, clique em **Actions**. Se aparecer um pedido para ativar os workflows, aceite.
 35. No menu à esquerda, clique em **Atualizar e publicar**.
 36. Clique em **Run workflow**.
@@ -127,6 +129,8 @@ name: Atualizar e publicar
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
   schedule:
     # A cada 15 minutos, fora dos minutos 0 e 30, que são os mais disputados.
     - cron: "7,22,37,52 * * * *"

@@ -31,6 +31,12 @@
     return lista.map(function (i) { return s(i[1], 'BMFBOVESPA:' + i[0]); });
   }
 
+  function tabela(id, nome, atraso, nota, secoes) {
+    return { id: id, nome: nome, fonte: 'tradingview', componente: 'tabela', atraso: atraso, nota: nota,
+      secoes: secoes.map(function (x) { return { nome: x[0], itens: x[1] }; }),
+      itens: secoes.reduce(function (r, x) { return r.concat(x[1]); }, []) };
+  }
+
   P.simbolos = {
     faixa: { id: 'faixa', nome: 'Faixa', fonte: 'tradingview', atraso: RT, itens: [usdbrl, sp, ndx, dji, vix, eur, dxy, brent, ouro] },
     brasil: [
@@ -60,27 +66,62 @@
         s('EWZ (ETF de ações do Brasil)', 'AMEX:EWZ'), s('Petrobras ON (ADR)', 'NYSE:PBR'), s('Vale (ADR)', 'NYSE:VALE'), s('Itaú Unibanco (ADR)', 'NYSE:ITUB')
       ] }
     ],
+    // Tabelas densas: cada seção vira um subtítulo. Conferidas na tela em 29/12/2026.
+    eua: [
+      tabela('indices', 'Índices', RT, NOTA_CFD, [
+        ['Bolsas', [sp, ndx, dji, s('Russell 2000 (CFD)', 'FOREXCOM:US2000', { referencia: 'Russell 2000', reserva: 'AMEX:IWM' }), vix]],
+        ['Dólar', [dxy, eur]]
+      ]),
+      tabela('tecnologia', 'Tecnologia', D15, '', [
+        ['Tecnologia', [s('Apple', 'NASDAQ:AAPL'), s('Microsoft', 'NASDAQ:MSFT'), s('Nvidia', 'NASDAQ:NVDA'), s('Alphabet, Google', 'NASDAQ:GOOGL'),
+          s('Amazon', 'NASDAQ:AMZN'), s('Meta', 'NASDAQ:META'), s('Tesla', 'NASDAQ:TSLA'), s('Broadcom', 'NASDAQ:AVGO'), s('AMD', 'NASDAQ:AMD'), s('Netflix', 'NASDAQ:NFLX')]]
+      ]),
+      tabela('setores', 'Bancos e saúde', D15, '', [
+        ['Bancos e pagamentos', [s('JPMorgan', 'NYSE:JPM'), s('Bank of America', 'NYSE:BAC'), s('Goldman Sachs', 'NYSE:GS'), s('Visa', 'NYSE:V')]],
+        ['Saúde', [s('Eli Lilly', 'NYSE:LLY'), s('Johnson & Johnson', 'NYSE:JNJ')]]
+      ]),
+      tabela('consumo', 'Consumo e energia', D15, '', [
+        ['Consumo', [s('Walmart', 'NASDAQ:WMT'), s('Coca-Cola', 'NYSE:KO'), s('Disney', 'NYSE:DIS')]],
+        ['Energia e indústria', [s('ExxonMobil', 'NYSE:XOM'), s('Chevron', 'NYSE:CVX'), s('Boeing', 'NYSE:BA')]]
+      ])
+    ],
+    europa: [
+      tabela('indices', 'Índices', RT, NOTA_CFD, [
+        ['Bolsas', [
+          s('Euro Stoxx 50 (CFD)', 'CAPITALCOM:EU50', { referencia: 'Euro Stoxx 50', reserva: 'OANDA:EU50EUR' }),
+          s('DAX, Alemanha (CFD)', 'CAPITALCOM:DE40', { referencia: 'DAX', reserva: 'FOREXCOM:GRXEUR' }),
+          s('FTSE 100, Reino Unido (CFD)', 'FOREXCOM:UKXGBP', { referencia: 'FTSE 100', reserva: 'OANDA:UK100GBP' }),
+          s('CAC 40, França (CFD)', 'CAPITALCOM:FR40', { referencia: 'CAC 40', reserva: 'FOREXCOM:FRXEUR' }),
+          s('IBEX 35, Espanha (CFD)', 'CAPITALCOM:SP35', { referencia: 'IBEX 35', reserva: 'PEPPERSTONE:SPA35' }),
+          s('FTSE MIB, Itália (CFD)', 'CAPITALCOM:IT40', { referencia: 'FTSE MIB' }),
+          s('AEX, Holanda (CFD)', 'CAPITALCOM:NL25', { referencia: 'AEX', reserva: 'OANDA:NL25EUR' }),
+          s('SMI, Suíça (CFD)', 'CAPITALCOM:SW20', { referencia: 'SMI', reserva: 'OANDA:CH20CHF' })
+        ]]
+      ]),
+      tabela('euronext', 'Paris, Amsterdã, Madri', D15, 'Preços em euros.', [
+        ['Paris', [s('LVMH', 'EURONEXT:MC'), s('TotalEnergies', 'EURONEXT:TTE'), s('Airbus', 'EURONEXT:AIR')]],
+        ['Amsterdã', [s('ASML', 'EURONEXT:ASML')]],
+        ['Madri', [s('Santander', 'BME:SAN'), s('Inditex, dona da Zara', 'BME:ITX')]]
+      ]),
+      tabela('frankfurt', 'Frankfurt, Zurique, Milão', DIA, 'Valores do último fechamento. Frankfurt e Milão em euros, Zurique em francos suíços.', [
+        ['Frankfurt', [s('SAP', 'XETR:SAP'), s('Siemens', 'XETR:SIE'), s('Allianz', 'XETR:ALV'), s('Volkswagen', 'XETR:VOW3')]],
+        ['Zurique', [s('Nestlé', 'SIX:NESN'), s('Novartis', 'SIX:NOVN')]],
+        ['Milão', [s('Eni', 'MIL:ENI'), s('Ferrari', 'MIL:RACE')]]
+      ]),
+      tabela('novayork', 'Europeias em Nova York', D15, 'Preços em dólares. ADR é um recibo de ações de empresa estrangeira. A bolsa de Londres não libera as cotações para componentes gratuitos.', [
+        ['Reino Unido', [s('Shell (ADR)', 'NYSE:SHEL'), s('AstraZeneca', 'NYSE:AZN'), s('HSBC (ADR)', 'NYSE:HSBC'), s('BP (ADR)', 'NYSE:BP'), s('Unilever (ADR)', 'NYSE:UL'), s('Barclays (ADR)', 'NYSE:BCS')]],
+        ['Suíça e Dinamarca', [s('UBS', 'NYSE:UBS'), s('Novo Nordisk (ADR)', 'NYSE:NVO')]]
+      ])
+    ],
     mundo: [
-      { id: 'cfd', nome: 'EUA/Londres', fonte: 'tradingview', atraso: RT, nota: NOTA_CFD, itens: [
-        sp, ndx, dji,
-        s('Russell 2000 (CFD)', 'FOREXCOM:US2000', { referencia: 'Russell 2000', reserva: 'AMEX:IWM' }),
-        vix,
-        s('FTSE 100, Londres (CFD)', 'FOREXCOM:UKXGBP', { referencia: 'FTSE 100' })
+      { id: 'asia', nome: 'Ásia', fonte: 'tradingview', atraso: DIA, nota: 'Valores do último fechamento de cada bolsa.', itens: [
+        s('Nikkei 225, Japão', 'INDEX:NKY'), s('Hang Seng, Hong Kong', 'INDEX:HSI'), s('Xangai Composto, China', 'SSE:000001')
       ] },
-      { id: 'indices', nome: 'Europa/Ásia', fonte: 'tradingview', atraso: DIA, nota: 'Valores do último fechamento de cada bolsa.', itens: [
-        s('Euro Stoxx 50', 'INDEX:SX5E'), s('DAX, Alemanha', 'INDEX:DEU40', { reserva: 'XETR:DAX' }),
-        s('Nikkei 225, Japão', 'INDEX:NKY'), s('Hang Seng, Hong Kong', 'INDEX:HSI'),
-        s('Xangai Composto, China', 'SSE:000001')
-      ] },
-      { id: 'juros', nome: 'Juros', fonte: 'tradingview', atraso: D15,
+      { id: 'juros', nome: 'Juros dos EUA', fonte: 'tradingview', atraso: D15,
         nota: 'São preços de fundos (ETF) de títulos dos EUA, não a taxa. Em geral, o preço cai quando o juro sobe. As taxas oficiais estão em Indicadores.', itens: [
         s('ETF de títulos de 1 a 3 anos', 'NASDAQ:SHY', { referencia: 'Treasury de 2 anos' }),
         s('ETF de títulos de 7 a 10 anos', 'NASDAQ:IEF', { referencia: 'Treasury de 10 anos' }),
         s('ETF de títulos acima de 20 anos', 'NASDAQ:TLT', { referencia: 'Treasury de 30 anos' })
-      ] },
-      { id: 'acoes', nome: 'Ações', fonte: 'tradingview', atraso: D15, itens: [
-        s('Apple', 'NASDAQ:AAPL'), s('Microsoft', 'NASDAQ:MSFT'), s('Nvidia', 'NASDAQ:NVDA'), s('Alphabet, Google', 'NASDAQ:GOOGL'),
-        s('Amazon', 'NASDAQ:AMZN'), s('Meta', 'NASDAQ:META'), s('Tesla', 'NASDAQ:TSLA')
       ] }
     ],
     moedas: [
@@ -106,13 +147,14 @@
     ],
     // Testados em 29/12/2026 e recusados ou vazios nos componentes gratuitos.
     recusados: ['SP:SPX', 'NASDAQ:NDX', 'DJ:DJI', 'TVC:RUT', 'TVC:VIX', 'TVC:SX5E', 'TVC:UKX', 'TVC:NI225', 'TVC:HSI', 'TVC:SHCOMP',
-      'TVC:DXY', 'TVC:US02Y', 'TVC:US10Y', 'TVC:US30Y', 'SGX:FEF1!', 'COMEX:TIO1!']
+      'TVC:DXY', 'TVC:US02Y', 'TVC:US10Y', 'TVC:US30Y', 'SGX:FEF1!', 'COMEX:TIO1!',
+      'FOREXCOM:ESXEUR', 'OANDA:ES35EUR', 'PEPPERSTONE:IT40', 'PEPPERSTONE:SUI20', 'LSE:SHEL', 'LSE:AZN', 'LSE:HSBA', 'NYSE:WMT', 'NASDAQ:AZN']
   };
 
   // Lista plana de grupos com itens, já com o atraso de cada um.
   P.simbolos.todos = function () {
     var r = [P.simbolos.faixa];
-    ['brasil', 'mundo', 'moedas'].forEach(function (k) {
+    ['brasil', 'eua', 'europa', 'mundo', 'moedas'].forEach(function (k) {
       P.simbolos[k].forEach(function (g) {
         if (!g.subgrupos) { r.push(g); return; }
         g.subgrupos.forEach(function (x) { r.push({ id: x.id, nome: x.nome, fonte: g.fonte, atraso: g.atraso, itens: x.itens }); });
