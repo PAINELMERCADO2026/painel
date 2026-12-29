@@ -120,7 +120,7 @@
     if (raiz.matchMedia('(max-width: 767px)').matches) return lista(bloco, grupo);
     return montar(bloco, {
       componente: 'market-quotes', atraso: grupo.atraso, densa: true, descricao: 'Tabela de cotações: ' + grupo.nome,
-      altura: Math.ceil((60 + 36 * (grupo.itens.length + (grupo.secoes.length > 1 ? grupo.secoes.length : 0))) * REDUCAO),
+      altura: Math.ceil((92 + 36 * (grupo.itens.length + (grupo.secoes.length > 1 ? grupo.secoes.length : 0))) * REDUCAO),
       config: {
         symbolsGroups: grupo.secoes.map(function (x) {
           return { name: x.nome, symbols: x.itens.map(function (i) { return { name: i.simbolo, displayName: i.nome }; }) };
